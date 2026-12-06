@@ -105,6 +105,8 @@ A template's `env` can hold {% raw %}`{{ RUNPOD_SECRET_<name> }}`{% endraw %}, r
 
 **GPU Pod and start command, 2026-11-27** ([#167](https://github.com/litkhai/runpod-hols/issues/167)): a template with `category: NVIDIA` and a `cmd` (the console's *Container start command*, `dockerStartCmd` in v1) on an RTX 2000 Ada. The command ran and then `exec /start.sh` brought SSH up; the GPU was visible and the secret arrived. `restart` returned 200 and the Pod came back with the rotated secret in a new container — a file written outside volumes was gone. A Pod-level `cmd` overrode the template's.
 
+**A secret on a Serverless endpoint, 2026-12-07** ([#175](https://github.com/litkhai/runpod-hols/issues/175)): the worker's env had the resolved value, without the `RUNPOD_API_KEY` and `/etc/rp_environment` a Pod gets; a rotated value reached it only after the worker restarted.
+
 ### Lab 04 — from a Pod to Serverless
 
 One network volume, mounted at `/workspace` on a Pod and at `/runpod-volume` on Serverless workers, lets an endpoint run the file you just tested on the Pod — no image build. The template sets `dockerStartCmd: ["python3", "-u", "/runpod-volume/app/handler.py"]` and `PYTHONPATH` to packages installed on the volume. Run on 2026-11-05 on RTX 4090 in EU-RO-1 ([the lab](https://github.com/litkhai/runpod-hols/tree/main/pod/04-pod-to-serverless)):
@@ -308,6 +310,8 @@ Pod 는 직접 빌려서 제어하는 GPU 또는 CPU 컨테이너입니다. Serv
 </div>
 
 **GPU Pod 과 시작 명령, 2026-11-27** ([#167](https://github.com/litkhai/runpod-hols/issues/167)): `category: NVIDIA` 와 `cmd` (콘솔의 *Container start command*, v1 의 `dockerStartCmd`) 를 넣은 템플릿을 RTX 2000 Ada 에서 실행했습니다. 명령이 돈 뒤 `exec /start.sh` 로 SSH 가 떴고, GPU 가 보였고, 시크릿도 들어왔습니다. `restart` 는 200 을 돌려줬고 Pod 은 교체된 시크릿을 가진 새 컨테이너로 돌아왔습니다 — 볼륨 밖에 쓴 파일은 사라졌습니다. Pod 에 준 `cmd` 가 템플릿의 것보다 우선했습니다.
+
+**Serverless 엔드포인트의 시크릿, 2026-12-07** ([#175](https://github.com/litkhai/runpod-hols/issues/175)): 워커 env 에 해석된 값이 있었고, Pod 이 받는 `RUNPOD_API_KEY` 와 `/etc/rp_environment` 는 없었습니다. 교체한 값은 워커가 다시 시작한 뒤에야 들어왔습니다.
 
 ### 실습 04 — Pod 에서 Serverless 로
 
@@ -513,6 +517,8 @@ template 的 `env` 中可以写 {% raw %}`{{ RUNPOD_SECRET_<name> }}`{% endraw %
 
 **GPU Pod 与启动命令，2026-11-27**（[#167](https://github.com/litkhai/runpod-hols/issues/167)）：在 RTX 2000 Ada 上运行了带 `category: NVIDIA` 和 `cmd`（控制台的 *Container start command*，v1 中的 `dockerStartCmd`）的 template。命令执行后由 `exec /start.sh` 启动了 SSH；GPU 可见，secret 也已注入。`restart` 返回 200，Pod 以新容器带着轮换后的 secret 回来——写在 volume 之外的文件消失了。Pod 级别的 `cmd` 覆盖了 template 的。
 
+**Serverless endpoint 上的 secret，2026-12-07**（[#175](https://github.com/litkhai/runpod-hols/issues/175)）：worker 的环境变量中是解析后的值，没有 Pod 会有的 `RUNPOD_API_KEY` 和 `/etc/rp_environment`；轮换后的值要等 worker 重启后才生效。
+
 ### 实验 04 — 从 Pod 到 Serverless
 
 一个 network volume 在 Pod 上挂载到 `/workspace`，在 Serverless worker 上挂载到 `/runpod-volume`，就能让 endpoint 运行你刚在 Pod 上测试过的文件——无需构建镜像。template 设置 `dockerStartCmd: ["python3", "-u", "/runpod-volume/app/handler.py"]`，并将 `PYTHONPATH` 指向安装在 volume 上的包。2026-11-05 在 EU-RO-1 的 RTX 4090 上运行（[实验](https://github.com/litkhai/runpod-hols/tree/main/pod/04-pod-to-serverless)）：
@@ -716,6 +722,8 @@ template の `env` には {% raw %}`{{ RUNPOD_SECRET_<name> }}`{% endraw %} を�
 </div>
 
 **GPU Pod と起動コマンド、2026-11-27**（[#167](https://github.com/litkhai/runpod-hols/issues/167)）：`category: NVIDIA` と `cmd`（コンソールの *Container start command*、v1 の `dockerStartCmd`）を持つ template を RTX 2000 Ada で動かしました。コマンドが実行されたあと `exec /start.sh` で SSH が起動し、GPU が見え、secret も届きました。`restart` は 200 を返し、Pod はローテーション後の secret を持つ新しいコンテナで戻りました。volume の外に書いたファイルは消えていました。Pod 側の `cmd` が template のものより優先されました。
+
+**Serverless endpoint の secret、2026-12-07**（[#175](https://github.com/litkhai/runpod-hols/issues/175)）：worker の環境には解決済みの値があり、Pod に付く `RUNPOD_API_KEY` と `/etc/rp_environment` はありませんでした。ローテーション後の値は worker が再起動してから届きました。
 
 ### ラボ 04 — Pod から Serverless へ
 
