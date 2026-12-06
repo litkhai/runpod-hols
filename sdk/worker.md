@@ -67,6 +67,22 @@ The rest of this page was read at 1.11.0 and 1.12.0. On 2026-11-27 each claim in
 | `boto3>=1.43.51` | `boto3>=1.44.2` |
 | Private download URLs are refused | Still; `RUNPOD_ALLOW_PRIVATE_DOWNLOAD_URLS=true` turns the guard off, in 1.12 as well |
 
+### From 2.4.0 to 2.4.1
+
+Read from the 2.4.1 wheel (2026-12-01) on 2026-12-07 and compared with 2.4.0 ([#172](https://github.com/litkhai/runpod-hols/issues/172)); source only, nothing run. `rp_job`, `rp_local` and `_health/` did not change, so the handler contract and the fitness checks stay as above.
+
+| | 2.4.1 |
+|---|---|
+| Result upload | Retried on connection errors and timeouts, three attempts; 2.4.0 dropped the result |
+| A stopped job with `refresh_worker` | Stops intake and sends `{"error": "Job stopped before it finished; refreshing worker.", "stopPod": true}` |
+| S3 upload | Multipart from 25 MiB with 25 MiB parts (2.4.0: 25 KiB); concurrency is the process's CPUs, at most 16. A bucket configured without `boto3` raises `ImportError` instead of writing locally |
+| The 20 MB return tip | Measures the serialized size, so it fires; in 2.4.0 it measured the outer dict and never did |
+| Local API concurrency | `--rp_api_concurrency` or `RUNPOD_REALTIME_CONCURRENCY` above 1 runs one uvicorn worker with a warning; 2.4.0 exited at startup |
+| `clean()` | Also removes the files `download_files_from_urls` wrote; with `job_id`, only that job's |
+| Zip downloads | Refused above 10,000 entries, above `RUNPOD_MAX_DOWNLOAD_BYTES` uncompressed, or with paths that escape; raises `UnsafeZipError` |
+| Heartbeat | Its process is forked on Linux, so Python 3.14's forkserver default no longer re-runs `serverless.start()` |
+| `VolumeCache` | Manifest and extraction made crash-safe; a source that changes mid-copy aborts the copy |
+
 ### Startup fitness checks
 
 Before your handler is ever called, the worker validates the machine it landed on. If a check fails the process is killed with `os._exit(1)`, and the orchestrator places the job on a different worker rather than letting it fail slowly on bad hardware.
@@ -546,6 +562,22 @@ It checks types, applies defaults, enforces `constraints` lambdas, and rejects u
 | `test_input.json` 으로 돌린 제너레이터 핸들러는 제너레이터 객체를 돌려줌 | 반환값이 JSON 검사에 걸려 (*must be json-serializable*) 로컬 실행이 1 로 끝납니다 |
 | `boto3>=1.43.51` | `boto3>=1.44.2` |
 | 사설 주소 다운로드 URL 은 거부됨 | 여전히 그렇습니다. `RUNPOD_ALLOW_PRIVATE_DOWNLOAD_URLS=true` 로 이 보호를 끌 수 있고, 1.12 도 같았습니다 |
+
+### 2.4.0 에서 2.4.1 로
+
+2026-12-07 에 2.4.1 휠 (2026-12-01) 을 읽고 2.4.0 과 비교했습니다 ([#172](https://github.com/litkhai/runpod-hols/issues/172)). 소스만 읽었고 실행하지 않았습니다. `rp_job`, `rp_local`, `_health/` 는 바뀌지 않아 핸들러 계약과 fitness check 는 위와 같습니다.
+
+| | 2.4.1 |
+|---|---|
+| 결과 업로드 | 연결 오류와 타임아웃에서 3번까지 재시도. 2.4.0 은 결과를 버렸습니다 |
+| `refresh_worker` 가 켜진 채 중지된 작업 | 작업 수신을 멈추고 `{"error": "Job stopped before it finished; refreshing worker.", "stopPod": true}` 를 보냅니다 |
+| S3 업로드 | 25 MiB 부터 25 MiB 조각으로 멀티파트 (2.4.0: 25 KiB). 동시성은 프로세스의 CPU 수, 최대 16. `boto3` 없이 버킷을 설정하면 로컬에 쓰는 대신 `ImportError` |
+| 20 MB 반환 팁 | 직렬화한 크기를 재므로 실제로 뜹니다. 2.4.0 은 바깥 dict 를 재서 뜨지 않았습니다 |
+| 로컬 API 동시성 | `--rp_api_concurrency` 나 `RUNPOD_REALTIME_CONCURRENCY` 가 1보다 크면 경고와 함께 uvicorn 워커 하나로 돕니다. 2.4.0 은 시작할 때 종료했습니다 |
+| `clean()` | `download_files_from_urls` 가 쓴 파일도 지웁니다. `job_id` 를 주면 그 작업 것만 |
+| zip 다운로드 | 항목 10,000개 초과, 압축 해제 크기 `RUNPOD_MAX_DOWNLOAD_BYTES` 초과, 경로 이탈이면 거부하고 `UnsafeZipError` |
+| 하트비트 | Linux 에서 fork 로 프로세스를 만들어, Python 3.14 의 forkserver 기본값 때문에 `serverless.start()` 가 다시 도는 일이 없습니다 |
+| `VolumeCache` | 매니페스트와 압축 해제가 비정상 종료에 안전해졌고, 복사 중 원본이 바뀌면 복사를 중단합니다 |
 
 ### 기동 시 fitness check
 
