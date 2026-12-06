@@ -1,6 +1,6 @@
 # STATUS.md
 
-Updated 2026-10-20.
+Updated 2026-12-07.
 
 ## Tracks
 
@@ -44,8 +44,9 @@ The account's spend limit read USD 100 per hour that day (80 on 2026-11-26).
 API keys (2026-11-24): `runpod-hols-lab-2026-11-24` is scoped — REST Write on Pods,
 Serverless, Instant clusters, Volumes, Templates, Secrets; Read on Audit logs, Billing,
 Catalog, Tags, Account; `api.runpod.ai` Read/Write; GraphQL None
-([#103](https://github.com/litkhai/runpod-hols/issues/103)). The full-access
-`runpod-hols-2026-11-07` key is still enabled until its owner revokes it.
+([#103](https://github.com/litkhai/runpod-hols/issues/103)); it expires 2026-12-24.
+The full-access `runpod-hols-2026-11-07` key was deleted in the console on 2026-12-07
+([#186](https://github.com/litkhai/runpod-hols/issues/186)); the lab key is the only one left.
 
 > `Endpoint.health()` reports worker slots even when nothing is billing. It is
 > not a spend signal — read `spendRate.current` from `GET /v2/account/limits`
@@ -57,4 +58,6 @@ Tracked as issues — [all open](https://github.com/litkhai/runpod-hols/issues) 
 [needs a re-run](https://github.com/litkhai/runpod-hols/issues?q=is%3Aopen+label%3Are-verify) ·
 [new labs](https://github.com/litkhai/runpod-hols/issues?q=is%3Aopen+label%3Aenhancement).
 
-- No open lab issues; [#52](https://github.com/litkhai/runpod-hols/issues/52) (A100 cluster, host PCIe faults) stays recorded as a failure.
+- [#184](https://github.com/litkhai/runpod-hols/issues/184) — large-KV GPUs without prefix-cache reuse (C21); paid, estimate in the issue
+- [#185](https://github.com/litkhai/runpod-hols/issues/185) — C5 and C6 on Community Cloud; paid, estimate in the issue
+- [#52](https://github.com/litkhai/runpod-hols/issues/52) (A100 cluster, host PCIe faults) stays recorded as a failure; multi-node over InfiniBand was shown on H100 SXM instead ([#19](https://github.com/litkhai/runpod-hols/issues/19)).
