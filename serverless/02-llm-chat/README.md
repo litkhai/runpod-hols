@@ -179,6 +179,8 @@ Check `isStale` in `GET /v2/serverless/{id}/workers` before trusting a result ri
 
 **One worker took every job, 2026-11-26** ([#147](https://github.com/litkhai/runpod-hols/issues/147)). Six sequential requests, about 2 s apart once each finished, all completed and all ran on the same worker. Two started within 0.15 s; four waited 22 s (the first, a cold start), 32, 30 and 66 s, and while they waited `/health` showed one idle, ready worker that did not take them. With `idleTimeout` 5 s the serving worker's container appears to be stopping and starting between jobs, and the queue waits for it rather than for the idle one. The 234 s and 833 s waits above came during the rollout, when workers were churning; they did not recur at that length.
 
+**Re-run with the workers list sampled every 2 s, 2026-12-07** ([#176](https://github.com/litkhai/runpod-hols/issues/176)). The endpoint read back FlashBoot `OFF`, `idleTimeout` 5 s, `workers.max` 2, RTX A5000 in CA-MTL-1. Six sequential requests again. Three started in about 0.14 s, on the worker that had just finished the previous job. Three waited 14.7, 19.2 and 31.1 s, and each went to a different worker, which the list showed as `IDLE` until about 4 s into the wait and then `RUNNING` until the job started. All the while `/health` reported `idle` 1–2, and the list held five workers marked `IDLE`, more than `workers.max`. So `IDLE` in the list and `idle` in `/health` do not mean a warm container: a job sent to such a worker waits for its container to start and load the model — a cold start, with FlashBoot off. This replaces the reading above that the queue waits for one worker; the waiting jobs went to three different workers. Execution took 0.13–1.8 s. FlashBoot on and a longer `idleTimeout` were not tried.
+
 The worker had pulled the image and the model before the first request — that happens right after a build, and the pull took about 3 minutes. The 12 s is container start, imports, `model_load_seconds` of 2.37 and the SDK's fitness checks (0.46 s). A host that has never seen the image adds the pull.
 
 ### Local testing
@@ -400,6 +402,8 @@ EU-RO-1 의 RTX A4500, `loaded_from: hub`, `model_load_seconds` 39.53. 첫 요�
 다시 빌드한 직후의 결과는 `GET /v2/serverless/{id}/workers` 의 `isStale` 을 확인한 뒤에 믿을 것.
 
 **모든 작업을 워커 하나가 받았다, 2026-11-26** ([#147](https://github.com/litkhai/runpod-hols/issues/147)). 앞 요청이 끝난 뒤 약 2초 간격으로 요청 6건을 차례로 보냈더니 모두 완료됐고 모두 같은 워커에서 돌았다. 2건은 0.15초 안에 시작했고 4건은 22초(첫 요청, 콜드 스타트), 32, 30, 66초를 기다렸다. 기다리는 동안 `/health` 에는 작업을 받지 않는 idle, ready 워커가 하나 보였다. `idleTimeout` 5초에서는 처리하던 워커의 컨테이너가 작업 사이에 멈췄다 다시 뜨는 것으로 보이고, 큐는 idle 워커가 아니라 그 워커를 기다린다. 위의 234초, 833초 대기는 워커가 계속 바뀌던 교체 중에 생겼고, 그 길이로는 다시 나타나지 않았다.
+
+**워커 목록을 2초마다 찍으며 다시 실행, 2026-12-07** ([#176](https://github.com/litkhai/runpod-hols/issues/176)). 엔드포인트 설정은 FlashBoot `OFF`, `idleTimeout` 5초, `workers.max` 2, CA-MTL-1 의 RTX A5000 이었다. 다시 요청 6건을 차례로 보냈다. 3건은 약 0.14초 만에, 직전 작업을 막 끝낸 워커에서 시작했다. 3건은 14.7, 19.2, 31.1초를 기다렸고 각각 다른 워커로 갔다. 그 워커는 대기 시작 후 약 4초까지 목록에 `IDLE` 로, 그 뒤 작업이 시작될 때까지 `RUNNING` 으로 보였다. 그동안 `/health` 는 계속 `idle` 1–2 였고, 목록에는 `workers.max` 보다 많은 5개 워커가 `IDLE` 로 있었다. 즉 목록의 `IDLE` 과 `/health` 의 `idle` 은 따뜻한 컨테이너를 뜻하지 않는다. 그런 워커로 간 작업은 컨테이너가 뜨고 모델을 올릴 때까지 기다린다 — FlashBoot 를 끈 콜드 스타트다. 위에서 큐가 워커 하나를 기다린다고 본 해석은 이것으로 바로잡는다. 기다린 작업은 서로 다른 워커 3개로 갔다. 실행 시간은 0.13–1.8초. FlashBoot 켜기와 더 긴 `idleTimeout` 은 시도하지 않았다.
 
 첫 요청 전에 워커가 이미지와 모델을 미리 받아 두었습니다. 빌드 직후에 일어나며, 이미지 받는 데 약 3분이 걸렸습니다. 12초는 컨테이너 시작, import, `model_load_seconds` 2.37초, SDK 시작 점검 0.46초를 합친 값입니다. 이미지를 처음 받는 호스트라면 그 시간이 더해집니다.
 
