@@ -1,0 +1,79 @@
+{
+ "steps": [
+  [
+   "06:07:18",
+   "flashboot read back FLASHBOOT"
+  ],
+  [
+   "06:08:59",
+   "cold1_on waiting 100 IN_QUEUE (('kioru87lhnnph7', 'RUNNING', 'NVIDIA GeForce RTX 4090', 'US-NC-1'), ('ggiuh8ck8acvf2', 'THROTTLED', 'NVIDIA GeForce RTX 4090', 'US-NC-1'), ('ub6g9j0pwp6kgy', 'IDLE', 'NVIDIA GeForce RTX 4090', 'EU-RO-1'))"
+  ],
+  [
+   "06:09:13",
+   "cold1_on wall 115.7 status COMPLETED delayTime 114205 executionTime 320 worker kioru87lhnnph7 out [{\"choices\": [{\"finish_reason\": \"stop\", \"index\": 0, \"logprobs\": null, \"message\": {\"audio\": null, \"content\": \"Red\", \"function_call\": null, \"reasoning\": null, \"refusal\": null, \"role\": \"assistant\"}, \"rou"
+  ],
+  [
+   "06:09:14",
+   "cold1_on warm repeat wall 0.8 delayTime 61"
+  ],
+  [
+   "06:24:20",
+   "did not scale to zero in 900 s {\"idle\": 0, \"initializing\": 0, \"ready\": 0, \"running\": 0, \"throttled\": 1, \"unhealthy\": 0} [('kioru87lhnnph7', 'THROTTLED', 'NVIDIA GeForce RTX 4090', 'US-NC-1')]"
+  ],
+  [
+   "06:26:01",
+   "cold2_on waiting 100 IN_QUEUE (('kioru87lhnnph7', 'RUNNING', 'NVIDIA GeForce RTX 4090', 'US-NC-1'), ('5yignasbx5h1rt', 'INITIALIZING', 'NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 1g.24gb', 'US-WA-1'), ('af7ygcndod9133', 'INITIALIZING', 'NVIDIA GeForce RTX 4090', 'EU-RO-1'))"
+  ],
+  [
+   "06:26:11",
+   "cold2_on wall 110.8 status COMPLETED delayTime 107836 executionTime 342 worker kioru87lhnnph7 out [{\"choices\": [{\"finish_reason\": \"stop\", \"index\": 0, \"logprobs\": null, \"message\": {\"audio\": null, \"content\": \"Red\", \"function_call\": null, \"reasoning\": null, \"refusal\": null, \"role\": \"assistant\"}, \"rou"
+  ],
+  [
+   "06:26:12",
+   "cold2_on warm repeat wall 0.8 delayTime 58"
+  ],
+  [
+   "06:41:16",
+   "did not scale to zero in 900 s {\"idle\": 1, \"initializing\": 0, \"ready\": 1, \"running\": 0, \"throttled\": 0, \"unhealthy\": 0} [('kioru87lhnnph7', 'IDLE', 'NVIDIA GeForce RTX 4090', 'US-NC-1')]"
+  ],
+  [
+   "06:41:17",
+   "PATCH flashboot OFF 200 read back OFF"
+  ],
+  [
+   "06:43:07",
+   "cold3_off wall 79.3 status COMPLETED delayTime 78057 executionTime 670 worker kioru87lhnnph7 out [{\"choices\": [{\"finish_reason\": \"stop\", \"index\": 0, \"logprobs\": null, \"message\": {\"audio\": null, \"content\": \"Red\", \"function_call\": null, \"reasoning\": null, \"refusal\": null, \"role\": \"assistant\"}, \"rou"
+  ],
+  [
+   "06:43:07",
+   "cold3_off warm repeat wall 0.9 delayTime 62"
+  ],
+  [
+   "06:43:08",
+   "flashboot read back at end OFF"
+  ],
+  [
+   "06:43:09",
+   "set max 0"
+  ]
+ ],
+ "endpoint": "o39deelaontagt",
+ "cold1_on": {
+  "wall": 115.7,
+  "delay": 114205,
+  "exec": 320,
+  "worker": "kioru87lhnnph7"
+ },
+ "cold2_on": {
+  "wall": 110.8,
+  "delay": 107836,
+  "exec": 342,
+  "worker": "kioru87lhnnph7"
+ },
+ "cold3_off": {
+  "wall": 79.3,
+  "delay": 78057,
+  "exec": 670,
+  "worker": "kioru87lhnnph7"
+ }
+}

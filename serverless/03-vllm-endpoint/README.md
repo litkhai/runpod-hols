@@ -14,7 +14,7 @@
 
 | | Lab 02 | Lab 03 |
 |---|---|---|
-| Worker code | Your `handler.py`, built from GitHub | None — `runpod/worker-v1-vllm:v2.32.0` from Docker Hub (v2.30.2 until 2026-11-26) |
+| Worker code | Your `handler.py`, built from GitHub | None — `runpod/worker-v1-vllm:v2.32.2` from Docker Hub (v2.32.0 until 2026-12-07, v2.30.2 until 2026-11-26) |
 | Deploy | Console (GitHub builds are console-only) | `deploy.py`, REST API |
 | Client | `runsync` with Runpod's job format | OpenAI SDK against `/openai/v1` |
 | Serving | transformers, one request at a time | vLLM, continuous batching |
@@ -146,6 +146,18 @@ The first `chat.py` run answered; no retry was needed.
 
 `teardown.py` deleted the endpoint and template; no Pods, `currentSpendPerHr` 0. The worker ran about three minutes. Record: [`results/routes_2026-11-27.json`](./results/routes_2026-11-27.json).
 
+### worker-vllm v2.32.2, second cold start, FlashBoot off (2026-12-07)
+
+`deploy.py` with `runpod/worker-v1-vllm:v2.32.2` (2026-12-02; Runpod SDK 2.4.0 inside), then a script sending queue jobs (`messages`, `max_tokens` 16) and `teardown.py` ([#174](https://github.com/litkhai/runpod-hols/issues/174)). `chat.py` was not re-run on this tag. Every job went to the same RTX 4090 worker in US-NC-1 and answered `Red`.
+
+| Request | `delayTime` | Execution | Next request, warm |
+|---|---|---|---|
+| First, FlashBoot on | 114.2 s | 0.32 s | 61 ms |
+| Second cold start, FlashBoot on, 15 min idle | 107.8 s | 0.34 s | 58 ms |
+| FlashBoot `OFF` by `PATCH` (read back `OFF`), 15 min idle | 78.1 s | 0.67 s | 62 ms |
+
+FlashBoot made no difference here: the cold start with it off was the shortest of the three. One worker and one model, so this says nothing general. During the waits the workers list also showed other workers `IDLE` or `INITIALIZING` (an RTX 4090 in EU-RO-1, an RTX PRO 6000 MIG slice in US-WA-1) although `workers.max` was 1, and after each idle period the serving worker stayed listed as `THROTTLED` or `IDLE` rather than leaving the list. Endpoint and template deleted at once; `currentSpendPerHr` 0.
+
 ### What was run
 
 2026-11-05, `runpod/worker-v1-vllm:v2.30.2` (vLLM 0.32.0, Runpod worker SDK 1.12.0), `Qwen/Qwen2.5-1.5B-Instruct`, `MAX_MODEL_LEN` 4096, RTX 4090 in US-NC-1, FlashBoot on, idle timeout 5 s.
@@ -159,7 +171,7 @@ The first `chat.py` run answered; no retry was needed.
 | Worker log | KV cache 657,200 tokens; graph capture 3 + 4 s; weights 9.6 s download, 0.39 s load |
 | `teardown.py` | Endpoint deleted; template refused until about two hours later — still refused at 86 min, deleted at 116 min (handled) |
 
-Not run: a second cold start, FlashBoot off, concurrency or throughput. (The Responses and Anthropic Messages routes were run on 2026-11-27, above.) The billing API returned no rows for the run's hour when queried right after it.
+Not run: concurrency or throughput. (A second cold start and FlashBoot off were run on 2026-12-07, above.) (The Responses and Anthropic Messages routes were run on 2026-11-27, above.) The billing API returned no rows for the run's hour when queried right after it.
 
 ---
 
@@ -173,7 +185,7 @@ Not run: a second cold start, FlashBoot off, concurrency or throughput. (The Res
 
 | | Lab 02 | Lab 03 |
 |---|---|---|
-| 워커 코드 | 직접 쓴 `handler.py`, GitHub 에서 빌드 | 없음 — Docker Hub 의 `runpod/worker-v1-vllm:v2.32.0` (2026-11-26 전까지 v2.30.2) |
+| 워커 코드 | 직접 쓴 `handler.py`, GitHub 에서 빌드 | 없음 — Docker Hub 의 `runpod/worker-v1-vllm:v2.32.2` (2026-12-07 전까지 v2.32.0, 2026-11-26 전까지 v2.30.2) |
 | 배포 | 콘솔 (GitHub 빌드는 콘솔 전용) | `deploy.py`, REST API |
 | 클라이언트 | Runpod 작업 형식의 `runsync` | `/openai/v1` 에 OpenAI SDK |
 | 서빙 | transformers, 한 번에 요청 하나 | vLLM, continuous batching |
@@ -305,6 +317,18 @@ vLLM 자체는 77초였습니다. 나머지 14분은 플랫폼 쪽입니다. 이
 
 `teardown.py` 가 엔드포인트와 템플릿을 지웠다. Pod 없음, `currentSpendPerHr` 0. 워커는 약 3분 돌았다. 기록: [`results/routes_2026-11-27.json`](./results/routes_2026-11-27.json).
 
+### worker-vllm v2.32.2, 두 번째 콜드 스타트, FlashBoot 끔 (2026-12-07)
+
+`runpod/worker-v1-vllm:v2.32.2` (2026-12-02, Runpod SDK 2.4.0 내장) 로 `deploy.py` 를 실행하고, 큐 작업 (`messages`, `max_tokens` 16) 을 보내는 스크립트와 `teardown.py` 를 이어서 실행했습니다 ([#174](https://github.com/litkhai/runpod-hols/issues/174)). 이 태그로 `chat.py` 는 다시 돌리지 않았습니다. 모든 작업이 US-NC-1 의 같은 RTX 4090 워커로 갔고 `Red` 라고 답했습니다.
+
+| 요청 | `delayTime` | 실행 | 다음 요청 (따뜻할 때) |
+|---|---|---|---|
+| 첫 요청, FlashBoot 켬 | 114.2초 | 0.32초 | 61 ms |
+| 두 번째 콜드 스타트, FlashBoot 켬, 15분 유휴 | 107.8초 | 0.34초 | 58 ms |
+| `PATCH` 로 FlashBoot `OFF` (다시 읽어 `OFF`), 15분 유휴 | 78.1초 | 0.67초 | 62 ms |
+
+여기서는 FlashBoot 가 차이를 만들지 않았습니다. 끈 상태의 콜드 스타트가 셋 중 가장 짧았습니다. 워커 하나, 모델 하나의 결과라 일반화할 수는 없습니다. 기다리는 동안 워커 목록에는 `workers.max` 가 1 인데도 다른 워커가 `IDLE` 이나 `INITIALIZING` 으로 보였고 (EU-RO-1 의 RTX 4090, US-WA-1 의 RTX PRO 6000 MIG 조각), 유휴 기간이 지난 뒤에도 처리하던 워커는 목록에서 빠지지 않고 `THROTTLED` 나 `IDLE` 로 남았습니다. 엔드포인트와 템플릿은 즉시 삭제됐고 `currentSpendPerHr` 는 0.
+
 ### 실행 내역
 
 2026-11-05, `runpod/worker-v1-vllm:v2.30.2` (vLLM 0.32.0, Runpod 워커 SDK 1.12.0), `Qwen/Qwen2.5-1.5B-Instruct`, `MAX_MODEL_LEN` 4096, US-NC-1 의 RTX 4090, FlashBoot 켬, 유휴 타임아웃 5초.
@@ -318,4 +342,4 @@ vLLM 자체는 77초였습니다. 나머지 14분은 플랫폼 쪽입니다. 이
 | 워커 로그 | KV 캐시 657,200 토큰. 그래프 캡처 3 + 4초. 가중치 다운로드 9.6초, 로드 0.39초 |
 | `teardown.py` | 엔드포인트 삭제. 템플릿은 약 2시간 뒤까지 거부 — 86분에 여전히 거부, 116분에 삭제 (처리함) |
 
-실행하지 않은 것: 두 번째 콜드 스타트, FlashBoot 끔, 동시성·처리량. (Responses 와 Anthropic Messages 경로는 2026-11-27 에 실행했다. 위 참고.) 실행 직후 조회한 결제 API 는 해당 시간대에 아무 행도 돌려주지 않았습니다.
+실행하지 않은 것: 동시성·처리량. (두 번째 콜드 스타트와 FlashBoot 끔은 2026-12-07 에 실행했다. 위 참고.) (Responses 와 Anthropic Messages 경로는 2026-11-27 에 실행했다. 위 참고.) 실행 직후 조회한 결제 API 는 해당 시간대에 아무 행도 돌려주지 않았습니다.
