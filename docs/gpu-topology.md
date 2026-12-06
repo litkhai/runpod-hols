@@ -147,7 +147,7 @@ Both are *available* and neither is *configurable*. What you choose is a GPU typ
 
 `POST /pods` in the [published REST v2 spec](https://api.runpod.io/v2/openapi.json) (read 2026-11-24) has 19 top-level properties. None mention interconnect, NVLink, MIG, or partitioning. The GPU-related ones sit in its `gpu` object: `id` (one GPU model — REST v1 took a list with `gpuTypePriority` fallback), `count`, `allowedCudaVersions`, `minCudaVersion`, `minRamPerGpu` and `minVcpuCountPerGpu`.
 
-`POST /serverless` picks GPU *pools* (`gpu.pools`, narrowed with `gpu.excludedTypes`) and carries no GPU-topology field. The REST v2 surface is 75 paths; GitHub builds can be read but not started, and nothing covers topology or partitioning. REST v1 (33 Pod properties, 23 paths) was retired on 2026-11-15.
+`POST /serverless` picks GPU *pools* (`gpu.pools`, narrowed with `gpu.excludedTypes`) and carries no GPU-topology field. The REST v2 surface was 75 paths (86 on 2026-12-07, with builds still read-only and no topology field); GitHub builds can be read but not started, and nothing covers topology or partitioning. REST v1 (33 Pod properties, 23 paths) was retired on 2026-11-15.
 
 So the lever is SKU selection.
 
@@ -322,7 +322,7 @@ Runpod's cluster documentation never names the interconnect technology. It quote
 |---|---|
 | 48 GPU types; two are MIG SKUs | Live catalogue query |
 | `POST /pods` has no topology field | Published OpenAPI spec, 33 properties enumerated |
-| REST v2 is 75 paths; builds are read-only, no partition control | Same spec |
+| REST v2 is 75 paths (86 on 2026-12-07); builds are read-only, no partition control | Same spec |
 | MIG needs root, stopped processes, reset pre-Hopper | NVIDIA documentation |
 | `topo -m` legend | NVIDIA documentation |
 | Clusters are Docker containers | Runpod's own comparison page |
@@ -476,7 +476,7 @@ H100 80GB 는 연산 슬라이스 7개와 메모리 슬라이스 8개로 나뉩�
 
 [발행된 REST v2 스펙](https://api.runpod.io/v2/openapi.json) (2026-11-24 확인)의 `POST /pods` 는 최상위 속성이 19개인데, interconnect·NVLink·MIG·partition 관련 항목이 하나도 없습니다. GPU 관련은 `gpu` 객체의 `id` (GPU 모델 하나. REST v1 은 목록과 `gpuTypePriority` 대체를 받았음), `count`, `allowedCudaVersions`, `minCudaVersion`, `minRamPerGpu`, `minVcpuCountPerGpu` 가 전부입니다.
 
-`POST /serverless` 는 GPU *풀* (`gpu.pools`, `gpu.excludedTypes` 로 제외) 을 고를 뿐 GPU 토폴로지 필드가 없습니다. REST v2 는 75개 경로이며, GitHub 빌드는 조회만 되고 시작할 수 없고, 토폴로지·파티셔닝용 경로는 없습니다. REST v1 (Pod 속성 33개, 경로 23개) 은 2026-11-15 에 폐기됐습니다.
+`POST /serverless` 는 GPU *풀* (`gpu.pools`, `gpu.excludedTypes` 로 제외) 을 고를 뿐 GPU 토폴로지 필드가 없습니다. REST v2 는 75개 경로였으며 (2026-12-07 에는 86개, 빌드는 여전히 조회만, 토폴로지 필드 없음), GitHub 빌드는 조회만 되고 시작할 수 없고, 토폴로지·파티셔닝용 경로는 없습니다. REST v1 (Pod 속성 33개, 경로 23개) 은 2026-11-15 에 폐기됐습니다.
 
 즉 레버는 SKU 선택 하나입니다.
 
@@ -651,7 +651,7 @@ Runpod 의 클러스터 문서는 인터커넥트 기술 이름을 한 번도 �
 |---|---|
 | GPU 타입 48개, 그중 둘이 MIG SKU | 카탈로그 실시간 조회 |
 | `POST /pods` 에 토폴로지 필드 없음 | 발행된 OpenAPI 스펙, 속성 33개 전수 확인 |
-| REST v2 75개 경로, 빌드는 조회만, 파티션 제어 없음 | 같은 스펙 |
+| REST v2 75개 경로 (2026-12-07 에는 86개), 빌드는 조회만, 파티션 제어 없음 | 같은 스펙 |
 | MIG 는 root·프로세스 정지·Hopper 이전 리셋 필요 | NVIDIA 문서 |
 | `topo -m` 범례 | NVIDIA 문서 |
 | Cluster 는 Docker 컨테이너 | Runpod 자체 비교 페이지 |
@@ -805,7 +805,7 @@ volume = batch × seq × d_model × 2 bytes × 2 per layer × layers
 
 [公开的 REST v2 规范](https://api.runpod.io/v2/openapi.json)（2026-11-24 读取）中的 `POST /pods` 有 19 个顶层属性。没有一个涉及互连、NVLink、MIG 或分区。与 GPU 相关的都在 `gpu` 对象中：`id`（一种 GPU 型号——REST v1 接受列表并可用 `gpuTypePriority` 回退）、`count`、`allowedCudaVersions`、`minCudaVersion`、`minRamPerGpu` 和 `minVcpuCountPerGpu`。
 
-`POST /serverless` 选择的是 GPU *池*（`gpu.pools`，用 `gpu.excludedTypes` 排除），没有 GPU 拓扑字段。REST v2 共 75 个路径；GitHub 构建只能读取、不能发起，也没有任何关于拓扑或分区的内容。REST v1（33 个 Pod 属性、23 个路径）已于 2026-11-15 停用。
+`POST /serverless` 选择的是 GPU *池*（`gpu.pools`，用 `gpu.excludedTypes` 排除），没有 GPU 拓扑字段。REST v2 共 75 个路径（2026-12-07 为 86 个，构建仍只读，也没有拓扑字段）；GitHub 构建只能读取、不能发起，也没有任何关于拓扑或分区的内容。REST v1（33 个 Pod 属性、23 个路径）已于 2026-11-15 停用。
 
 所以唯一的手段就是选择 SKU。
 
@@ -980,7 +980,7 @@ Runpod 的集群文档从未说明互连技术的名称。它给出的带宽数�
 |---|---|
 | 48 种 GPU 类型；其中两种是 MIG SKU | 实时目录查询 |
 | `POST /pods` 没有拓扑字段 | 公开的 OpenAPI 规范，逐一列出 33 个属性 |
-| REST v2 共 75 个路径；构建只读，没有分区控制 | 同一规范 |
+| REST v2 共 75 个路径（2026-12-07 为 86 个）；构建只读，没有分区控制 | 同一规范 |
 | MIG 需要 root、停止进程、Hopper 之前需重置 | NVIDIA 文档 |
 | `topo -m` 图例 | NVIDIA 文档 |
 | 集群是 Docker 容器 | Runpod 自己的对比页面 |
@@ -1134,7 +1134,7 @@ H100 80GB は 7 つのコンピュートスライスと 8 つのメモリスラ�
 
 [公開されている REST v2 仕様](https://api.runpod.io/v2/openapi.json)（2026-11-24 確認）の `POST /pods` にはトップレベルのプロパティが 19 個あります。インターコネクト、NVLink、MIG、パーティショニングに触れるものは 1 つもありません。GPU に関係するのは `gpu` オブジェクトの `id`（GPU モデル 1 つ。REST v1 はリストと `gpuTypePriority` のフォールバックを受け付けていました）、`count`、`allowedCudaVersions`、`minCudaVersion`、`minRamPerGpu`、`minVcpuCountPerGpu` です。
 
-`POST /serverless` は GPU の*プール*（`gpu.pools`、`gpu.excludedTypes` で除外）を選ぶだけで、GPU トポロジーのフィールドはありません。REST v2 は 75 パスで、GitHub ビルドは読み取れても開始はできず、トポロジーやパーティショニングに関するものは何もありません。REST v1（Pod プロパティ 33 個、23 パス）は 2026-11-15 に廃止されました。
+`POST /serverless` は GPU の*プール*（`gpu.pools`、`gpu.excludedTypes` で除外）を選ぶだけで、GPU トポロジーのフィールドはありません。REST v2 は 75 パス（2026-12-07 には 86 パス。ビルドは読み取りのみで、トポロジーのフィールドもなし）で、GitHub ビルドは読み取れても開始はできず、トポロジーやパーティショニングに関するものは何もありません。REST v1（Pod プロパティ 33 個、23 パス）は 2026-11-15 に廃止されました。
 
 つまり使える手段は SKU の選択です。
 
@@ -1309,7 +1309,7 @@ Runpod のクラスタのドキュメントは、インターコネクト技術�
 |---|---|
 | GPU タイプは 48 種類、うち 2 つが MIG SKU | ライブのカタログ照会 |
 | `POST /pods` にトポロジーのフィールドはない | 公開 OpenAPI 仕様、33 プロパティを列挙 |
-| REST v2 は 75 パスで、ビルドは読み取りのみ、パーティションの制御はない | 同じ仕様 |
+| REST v2 は 75 パス（2026-12-07 には 86 パス）で、ビルドは読み取りのみ、パーティションの制御はない | 同じ仕様 |
 | MIG には root、プロセスの停止、Hopper より前ではリセットが必要 | NVIDIA のドキュメント |
 | `topo -m` の凡例 | NVIDIA のドキュメント |
 | クラスタは Docker コンテナ | Runpod 自身の比較ページ |

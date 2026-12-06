@@ -68,7 +68,7 @@ Both are *available* and neither is *configurable*. What you choose is a GPU typ
 | `gpu.allowedCudaVersions`, `gpu.minCudaVersion` | Host CUDA versions |
 | `gpu.minRamPerGpu`, `gpu.minVcpuCountPerGpu` | Host resources per GPU |
 
-`POST /serverless` picks GPU *pools* (`gpu.pools`, narrowed with `gpu.excludedTypes`) and carries no GPU-topology field. The REST v2 surface is 75 paths; GitHub builds can be read (`GET /serverless/{id}/builds`) but not started, and nothing covers topology or partitioning. REST v1, which had 33 Pod properties and 23 paths, was retired on 2026-11-15 ([#101](https://github.com/litkhai/runpod-hols/issues/101)).
+`POST /serverless` picks GPU *pools* (`gpu.pools`, narrowed with `gpu.excludedTypes`) and carries no GPU-topology field. The REST v2 surface was 75 paths (86 on 2026-12-07, with builds still read-only and no topology field); GitHub builds can be read (`GET /serverless/{id}/builds`) but not started, and nothing covers topology or partitioning. REST v1, which had 33 Pod properties and 23 paths, was retired on 2026-11-15 ([#101](https://github.com/litkhai/runpod-hols/issues/101)).
 
 So the lever is SKU selection. Everything below is about reading that lever correctly.
 
@@ -231,7 +231,7 @@ Inter-node traffic runs over interfaces `ens1`–`ens8`; the primary node reache
 |---|---|
 | 48 GPU types; two are MIG SKUs | Live catalogue query against this account |
 | `POST /pods` has no topology field | Published OpenAPI spec, 33 properties enumerated |
-| REST v2 is 75 paths; builds are read-only, no partition control | Same spec |
+| REST v2 is 75 paths (86 on 2026-12-07); builds are read-only, no partition control | Same spec |
 | MIG needs root, stopped processes, reset pre-Hopper | NVIDIA documentation |
 | `topo -m` legend | NVIDIA documentation |
 | Clusters are Docker containers | Runpod's own comparison page |
@@ -298,7 +298,7 @@ Multi-Instance GPU 는 물리 카드 하나를 **GPU Instance** 로 잘라 각�
 | `gpu.allowedCudaVersions`, `gpu.minCudaVersion` | 호스트 CUDA 버전 |
 | `gpu.minRamPerGpu`, `gpu.minVcpuCountPerGpu` | GPU 당 호스트 자원 |
 
-`POST /serverless` 는 GPU *풀* (`gpu.pools`, `gpu.excludedTypes` 로 제외) 을 고를 뿐 GPU 토폴로지 필드가 없습니다. REST v2 는 75개 경로이며, GitHub 빌드는 조회 (`GET /serverless/{id}/builds`) 만 되고 시작할 수 없습니다. 토폴로지·파티셔닝용 경로는 없습니다. Pod 속성 33개, 경로 23개였던 REST v1 은 2026-11-15 에 폐기됐습니다 ([#101](https://github.com/litkhai/runpod-hols/issues/101)).
+`POST /serverless` 는 GPU *풀* (`gpu.pools`, `gpu.excludedTypes` 로 제외) 을 고를 뿐 GPU 토폴로지 필드가 없습니다. REST v2 는 75개 경로였으며 (2026-12-07 에는 86개, 빌드는 여전히 조회만, 토폴로지 필드 없음), GitHub 빌드는 조회 (`GET /serverless/{id}/builds`) 만 되고 시작할 수 없습니다. 토폴로지·파티셔닝용 경로는 없습니다. Pod 속성 33개, 경로 23개였던 REST v1 은 2026-11-15 에 폐기됐습니다 ([#101](https://github.com/litkhai/runpod-hols/issues/101)).
 
 즉 레버는 SKU 선택 하나입니다. 아래는 그 레버를 제대로 읽는 방법입니다.
 
@@ -461,7 +461,7 @@ CUDA MPS 는 Pod 안에서 별도 준비 없이 동작합니다. 이미지에 `n
 |---|---|
 | GPU 타입 48개, 그중 둘이 MIG SKU | 이 계정으로 카탈로그 실시간 조회 |
 | `POST /pods` 에 토폴로지 필드 없음 | 발행된 OpenAPI 스펙, 속성 33개 전수 확인 |
-| REST v2 75개 경로, 빌드는 조회만, 파티션 제어 없음 | 같은 스펙 |
+| REST v2 75개 경로 (2026-12-07 에는 86개), 빌드는 조회만, 파티션 제어 없음 | 같은 스펙 |
 | MIG 는 root·프로세스 정지·Hopper 이전 리셋 필요 | NVIDIA 문서 |
 | `topo -m` 범례 | NVIDIA 문서 |
 | Cluster 는 Docker 컨테이너 | Runpod 자체 비교 페이지 |
