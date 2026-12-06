@@ -130,7 +130,7 @@ Not used as pass/fail criteria. Full table: [`PROFILE.md`](./lab/results/PROFILE
 - Whether the host differences in C4 change throughput or latency. One host per GPU type was measured, two for RTX 4090; those two ran the same prompt schedule, and paired per-request end-to-end latency was about 1% higher on the repeat host at `chat` 8 and 16 req/s, a difference the pairing resolves but cannot attribute. The three-host run (T10) found no capacity (C31).
 - Performance on the large-KV GPUs without prefix-cache reuse (C21); the seeded re-run (T9) found no capacity (C31).
 - C5 and C6 on Community Cloud (C7, C38); SSH and the host fields of C3 worked there on one of three Pods, except the data center (C36, C38).
-- The data center of a Pod on REST v2: neither the create response nor the container env carries it any more (C37).
+- Why the C37 Pod had no `RUNPOD_DC_ID`. The data center itself is readable: `GET /v2/pods/{id}` returned `dataCenterId` for Secure Pods on 2026-11-27 and 2026-12-07, and `RUNPOD_DC_ID` was in PID 1's env on `runpod/base` (2026-11-27) and on `runpod/pytorch` 2.2.0, the C37 image (2026-12-07, EU-RO-1) ([#173](https://github.com/litkhai/runpod-hols/issues/173)).
 - Why individual cold starts differ, beyond the phases in C12 and C22.
 - Whether the slow first start in C23 is the host's first use of the image or the host itself; and whether the multi-worker case in C24 can hide a cold start behind a warm `delayTime`, since the second container never served a job.
 
@@ -262,6 +262,6 @@ NVIDIA는 H100 NVL의 기본 전력을 전원 케이블이 450 또는 600 W로 �
 - C4의 호스트 차이가 처리량이나 지연을 바꾸는지. GPU 종류마다 호스트 1곳(RTX 4090은 2곳)만 측정했다. 두 RTX 4090은 같은 프롬프트 일정으로 돌았고, 요청별로 짝지어 보면 `chat` 8과 16 req/s에서 반복 호스트의 종단 지연이 약 1% 높았다. 짝지은 비교로 구분되는 차이지만 원인은 알 수 없다. 호스트 3곳 측정(T10)은 장비를 받지 못했다(C31).
 - 프리픽스 캐시 재사용이 없을 때 대형 KV GPU의 성능(C21). 시드를 고정한 재측정(T9)은 장비를 받지 못했다(C31).
 - Community Cloud에서의 C5, C6(C7, C38). C3의 SSH와 호스트 정보는 Pod 셋 중 하나에서 데이터센터를 빼고 확인했다(C36, C38).
-- REST v2 Pod의 데이터센터. 생성 응답에도 컨테이너 환경에도 더는 없다(C37).
+- C37 의 Pod 에 `RUNPOD_DC_ID` 가 없었던 이유. 데이터센터 자체는 읽을 수 있다. 2026-11-27 과 2026-12-07 에 Secure Pod 의 `GET /v2/pods/{id}` 가 `dataCenterId` 를 돌려줬고, `RUNPOD_DC_ID` 는 `runpod/base` (2026-11-27) 와 C37 의 이미지인 `runpod/pytorch` 2.2.0 (2026-12-07, EU-RO-1) 의 PID 1 환경에 있었다 ([#173](https://github.com/litkhai/runpod-hols/issues/173)).
 - C12와 C22의 단계 너머에서 개별 콜드스타트가 서로 다른 이유.
 - C23의 느린 첫 기동이 그 호스트에서 이미지를 처음 쓴 탓인지 호스트 자체 탓인지. C24의 다중 워커 상황에서 콜드스타트가 웜 `delayTime` 뒤에 숨을 수 있는지 — 두 번째 컨테이너는 작업을 받지 못해 확인하지 못했다.

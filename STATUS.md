@@ -35,11 +35,11 @@ on staged files in `.githooks/pre-commit` — enable it once per clone with
 | Endpoint | ID | Part of a lab? |
 |---|---|---|
 | `01-hello-world` | `ku3jultxavac2v` | Lab 01 |
-| `vLLM v2.22.5` | `56snfp0y0lh5qc` | No — earlier exploration with Runpod's prebuilt vLLM worker |
 | `02-llm-chat` | `3xiuyqtrh6r0zl` | Lab 02 — built from `main` by the console, minimum CUDA 12.8 |
 
-All three scale to zero; `currentSpendPerHr` was `0` on 2026-10-11. `vLLM v2.22.5`
-has `workersMax` 0 on that date, so it serves nothing until raised.
+Both scale to zero; `currentSpendPerHr` was `0` on 2026-12-07. The earlier exploration endpoint
+`vLLM v2.22.5` (`56snfp0y0lh5qc`) was no longer on the account on 2026-12-07 ([#173](https://github.com/litkhai/runpod-hols/issues/173)).
+The account's spend limit read USD 100 per hour that day (80 on 2026-11-26).
 
 API keys (2026-11-24): `runpod-hols-lab-2026-11-24` is scoped — REST Write on Pods,
 Serverless, Instant clusters, Volumes, Templates, Secrets; Read on Audit logs, Billing,
