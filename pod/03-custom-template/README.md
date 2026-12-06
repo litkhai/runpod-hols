@@ -136,6 +136,20 @@ A one-off run through REST v2 ([#167](https://github.com/litkhai/runpod-hols/iss
 
 `restart` worked on this GPU host. On CPU Pods it had returned 500 (v1) and 400 (v2).
 
+### A secret on a Serverless endpoint (2026-12-07)
+
+A CPU queue endpoint (`cpu3c`, 2 vCPU) on `python:3.12-slim`, its `cmd` installing `runpod` 2.4.1 and starting an inline handler that returns the sha256[:16] of `DEMO_SECRET` ([#175](https://github.com/litkhai/runpod-hols/issues/175)). Env: `DEMO_SECRET` = `{{ RUNPOD_SECRET_hol_pod_03_sls }}`, `GREETING` plain. Under USD 0.05 with a failed first attempt: a `cmd` of `bash -c` with a heredoc never answered (the job timed out); `python -c` worked.
+
+| Step | Result |
+|---|---|
+| Endpoint create and read back | `env` holds the reference, not the value |
+| Job 1, cold | `delayTime` 43.6 s; the worker's env has the resolved value (hash matches), `GREETING` set. No `RUNPOD_API_KEY` and no `/etc/rp_environment`, unlike a Pod |
+| Rotate; job at once, same warm worker | The old value |
+| Worker idle, restarted; job | `delayTime` 22 s on the same worker id; the new value |
+| Clean up | Endpoint and secret deleted |
+
+As on a Pod, a rotated secret reaches a worker only when its container starts again.
+
 ### What was run
 
 2026-11-05, Secure Cloud CPU Pod (`cpu3c`, 2 vCPU), `runpod/base:1.0.2-ubuntu2404`, REST v1 for templates and Pods, REST v2 for secrets.
@@ -152,7 +166,7 @@ A one-off run through REST v2 ([#167](https://github.com/litkhai/runpod-hols/iss
 | `stop` + `start` | New value |
 | Clean up | Pod, template and secret deleted at once; `currentSpendPerHr` 0 |
 
-Not run: building a custom image (the template reuses `runpod/base`), a template marked public, a secret used by a Serverless endpoint. A GPU Pod and a start command ran on 2026-11-27, above.
+Not run: building a custom image (the template reuses `runpod/base`), a template marked public. A GPU Pod and a start command ran on 2026-11-27, a secret on a Serverless endpoint on 2026-12-07, above.
 
 ---
 
@@ -288,6 +302,20 @@ REST v2 로 한 번 따로 실행했습니다 ([#167](https://github.com/litkhai
 
 이 GPU 호스트에서는 `restart` 가 동작했습니다. CPU Pod 에서는 500 (v1) 과 400 (v2) 이었습니다.
 
+### Serverless 엔드포인트에서 시크릿 쓰기 (2026-12-07)
+
+`python:3.12-slim` 의 CPU 큐 엔드포인트 (`cpu3c`, 2 vCPU) 를 만들고, `cmd` 로 `runpod` 2.4.1 을 설치한 뒤 `DEMO_SECRET` 의 sha256[:16] 을 돌려주는 인라인 핸들러를 띄웠습니다 ([#175](https://github.com/litkhai/runpod-hols/issues/175)). env: `DEMO_SECRET` = `{{ RUNPOD_SECRET_hol_pod_03_sls }}`, `GREETING` 은 일반 값. 실패한 첫 시도를 포함해 USD 0.05 미만. heredoc 을 쓴 `bash -c` `cmd` 는 응답하지 않았고 (작업 타임아웃), `python -c` 는 동작했습니다.
+
+| 단계 | 결과 |
+|---|---|
+| 엔드포인트 생성, 다시 읽기 | `env` 에는 값이 아니라 참조가 있음 |
+| 작업 1, 콜드 | `delayTime` 43.6초. 워커 env 에 해석된 값 (해시 일치), `GREETING` 있음. Pod 과 달리 `RUNPOD_API_KEY` 도 `/etc/rp_environment` 도 없음 |
+| 교체 후 곧바로 같은 따뜻한 워커에 작업 | 이전 값 |
+| 워커가 유휴 후 재시작, 작업 | 같은 워커 id 에서 `delayTime` 22초. 새 값 |
+| 정리 | 엔드포인트와 시크릿 삭제 |
+
+Pod 과 마찬가지로, 교체한 시크릿은 컨테이너가 다시 시작할 때에야 워커에 닿습니다.
+
 ### 실행 내역
 
 2026-11-05, Secure Cloud CPU Pod (`cpu3c`, vCPU 2개), `runpod/base:1.0.2-ubuntu2404`, 템플릿과 Pod 은 REST v1, 시크릿은 REST v2.
@@ -304,4 +332,4 @@ REST v2 로 한 번 따로 실행했습니다 ([#167](https://github.com/litkhai
 | `stop` + `start` | 새 값 |
 | 정리 | Pod, 템플릿, 시크릿 모두 바로 삭제. `currentSpendPerHr` 0 |
 
-실행하지 않은 것: 커스텀 이미지 빌드 (템플릿은 `runpod/base` 를 재사용), 공개 템플릿, Serverless 엔드포인트에서의 시크릿 사용. GPU Pod 과 시작 명령은 2026-11-27 에 실행했습니다 (위).
+실행하지 않은 것: 커스텀 이미지 빌드 (템플릿은 `runpod/base` 를 재사용), 공개 템플릿. GPU Pod 과 시작 명령은 2026-11-27, Serverless 엔드포인트의 시크릿은 2026-12-07 에 실행했습니다 (위).
