@@ -123,7 +123,7 @@ The upstream `CHANGELOG.md` labels the 2.0.0 notes as a second `2.1.0` section d
 | | 2.4.0 |
 |---|---|
 | A failed job | `run_sync` and `job.output()` raise `runpod.error.JobError` (`job_id`, `status`, `error`) for `FAILED`, `TIMED_OUT` and `CANCELLED`, where 2.1 returned `None`. `run_sync` on a stub answering `FAILED`: `JobError: job j1 FAILED: boom`. Code that checked for `None` now needs `try` |
-| `CANCELLED` | Final for `run_sync` and `job.output()`; not for `stream()` (see *Checked against 2.4.0*) |
+| `CANCELLED` | Final for `run_sync` and `job.output()`; not for `stream()` (see *Checked against 2.4.0*) — fixed in 2.4.1, below |
 | Credential profiles | `RUNPOD_PROFILE` picks a profile in `~/.runpod/config.toml`, saved with `rp login --profile NAME`; unset means `default` |
 | Hosts | `RUNPOD_CONSOLE_URL` and `RUNPOD_PROXY_DOMAIN` join `RUNPOD_ENDPOINT_BASE_URL`; read on every call |
 | Network volume files | New resumable upload and download through the S3-compatible API, multipart above 64 MiB, resume state under `~/.runpod/transfers` |
@@ -135,15 +135,28 @@ The rest of this page was read at 1.11.0 and 1.12.0. On 2026-11-27 each claim in
 
 | Claim in the text | 2.4.0 |
 |---|---|
-| `CANCELLED` is final in 2.4 | For `run_sync` and `job.output()`. `job.stream()` and the async `stream()` still stop only on `COMPLETED`, `FAILED` and `TIMED_OUT`, so on a cancelled job they keep polling |
+| `CANCELLED` is final in 2.4 | For `run_sync` and `job.output()`. `job.stream()` and the async `stream()` still stop only on `COMPLETED`, `FAILED` and `TIMED_OUT`, so on a cancelled job they keep polling — fixed in 2.4.1, below |
 | `RUNPOD_API_BASE_URL` points the GraphQL control plane | It is also the base of every REST v2 call: Pods, templates, Serverless, catalog, registries |
 | Infrastructure functions | Same names. `resume_pod(..., gpu_count=…)` raises `ValueError`; `stop_pod` and `terminate_pod` take no `api_key`; `update_user_settings` and registry-credential create and delete call REST v2. REST calls retry on 429: three retries, at most 60 s of waiting, 30 s timeout |
 | `get_pods()` lists everything that bills | One `GET /v2/pods`: the first page only |
 | Every client call carries a User-Agent | Only control-plane calls. `Endpoint`, `Job` and `AsyncioEndpoint` send the HTTP library's default; 1.12 did the same |
 | Worker traffic is not tagged | It is: the worker's HTTP session sends the SDK User-Agent with the agent suffix; 1.12 did the same |
-| Input is wrapped in `{"input": …}` unless it already is | `{"input": {}}` is wrapped again, and `AsyncioEndpoint.run` always wraps; 1.12 did the same |
+| Input is wrapped in `{"input": …}` unless it already is | `{"input": {}}` is wrapped again, and `AsyncioEndpoint.run` always wraps; 1.12 did the same — fixed in 2.4.1, below |
 | Hosts are read on every call | `Endpoint` and `Job` read `RUNPOD_ENDPOINT_BASE_URL` once, at `import runpod` |
 | The CLI drops `project` and `exec` | `config` is gone too |
+
+### From 2.4.0 to 2.4.1
+
+2.4.1 reached PyPI on 2026-12-01. Read from the 2.4.1 wheel on 2026-12-07 and compared with 2.4.0 ([#172](https://github.com/litkhai/runpod-hols/issues/172)); source only, nothing run. `api/`, the User-Agent code and the host settings did not change.
+
+| | 2.4.1 |
+|---|---|
+| `CANCELLED` | Final everywhere: `stream()` on both clients now stops on it, and no longer fails on a final response without a `stream` key |
+| Input wrapping | Wrapped only when there is no `input` key, in `run`, `run_sync` and `AsyncioEndpoint.run`; `{"input": {}}` is sent as is. A falsy value such as `{"input": None}` is no longer wrapped either |
+| `run_sync(timeout=…)` | One wall-clock budget for the POST and the polling together; a result that lands after it raises `TimeoutError` |
+| `job.output(timeout>0)` | Counts elapsed time, with each status request capped at 10 s. The async `output()` with the default `0` now returns what is there, as the sync one does, instead of raising |
+| Retries | The client's retry adapter (5 tries, back-off 1, on 408 and 429) is now mounted on `https://` as well; in 2.4.0 it was on `http://` only, so production calls never retried |
+| CLI SSH | `rp ssh` pins Pod host keys in `~/.runpod/known_hosts` and rejects a changed key, instead of accepting any |
 
 ### REST v1 to v2
 
@@ -335,7 +348,7 @@ SDK 는 `api.runpod.io` 의 `/v2` 경로, 즉 REST v2 를 씁니다 ([스펙](ht
 | | 2.4.0 |
 |---|---|
 | 실패한 작업 | `run_sync` 와 `job.output()` 이 `FAILED`, `TIMED_OUT`, `CANCELLED` 에서 `runpod.error.JobError` (`job_id`, `status`, `error`) 를 던집니다. 2.1 은 `None` 을 돌려줬습니다. `FAILED` 를 돌려주는 가짜 클라이언트에서 `run_sync` 는 `JobError: job j1 FAILED: boom`. `None` 을 확인하던 코드는 이제 `try` 가 필요합니다 |
-| `CANCELLED` | `run_sync` 와 `job.output()` 은 최종 상태로 봅니다. `stream()` 은 아닙니다 (*2.4.0 기준으로 다시 확인* 참고) |
+| `CANCELLED` | `run_sync` 와 `job.output()` 은 최종 상태로 봅니다. `stream()` 은 아닙니다 (*2.4.0 기준으로 다시 확인* 참고) — 2.4.1 에서 고쳐짐 (아래) |
 | 인증 프로필 | `RUNPOD_PROFILE` 이 `~/.runpod/config.toml` 의 프로필을 고릅니다 (`rp login --profile NAME` 으로 저장). 비어 있으면 `default` |
 | 호스트 | `RUNPOD_ENDPOINT_BASE_URL` 에 `RUNPOD_CONSOLE_URL`, `RUNPOD_PROXY_DOMAIN` 이 더해졌고, 호출할 때마다 읽습니다 |
 | 네트워크 볼륨 파일 | S3 호환 API 를 통한 이어받기 가능한 업로드·다운로드가 새로 생겼습니다. 64 MiB 초과는 multipart, 재개 상태는 `~/.runpod/transfers` |
@@ -347,15 +360,28 @@ SDK 는 `api.runpod.io` 의 `/v2` 경로, 즉 REST v2 를 씁니다 ([스펙](ht
 
 | 본문의 주장 | 2.4.0 |
 |---|---|
-| 2.4 에서 `CANCELLED` 는 최종 상태 | `run_sync` 와 `job.output()` 에서만. `job.stream()` 과 비동기 `stream()` 은 여전히 `COMPLETED` · `FAILED` · `TIMED_OUT` 에서만 멈추므로, 취소된 작업에서는 계속 폴링합니다 |
+| 2.4 에서 `CANCELLED` 는 최종 상태 | `run_sync` 와 `job.output()` 에서만. `job.stream()` 과 비동기 `stream()` 은 여전히 `COMPLETED` · `FAILED` · `TIMED_OUT` 에서만 멈추므로, 취소된 작업에서는 계속 폴링합니다 — 2.4.1 에서 고쳐짐 (아래) |
 | `RUNPOD_API_BASE_URL` 은 GraphQL 컨트롤 플레인 주소 | 모든 REST v2 호출의 기준 주소이기도 합니다: Pod, 템플릿, Serverless, 카탈로그, 레지스트리 |
 | 인프라 함수 | 이름은 같습니다. `resume_pod(..., gpu_count=…)` 는 `ValueError` 를 냅니다. `stop_pod` · `terminate_pod` 는 `api_key` 를 받지 않습니다. `update_user_settings` 와 레지스트리 자격 증명 생성·삭제는 REST v2 를 부릅니다. REST 호출은 429 에서 재시도합니다: 3회, 대기 최대 60초, 타임아웃 30초 |
 | `get_pods()` 는 과금되는 것을 모두 보여줌 | `GET /v2/pods` 한 번, 첫 페이지만 |
 | 모든 클라이언트 호출에 User-Agent 가 붙음 | 컨트롤 플레인 호출만. `Endpoint` · `Job` · `AsyncioEndpoint` 는 HTTP 라이브러리 기본값을 보냅니다. 1.12 도 같았습니다 |
 | 워커 트래픽에는 표시가 없음 | 있습니다. 워커의 HTTP 세션이 에이전트 접미사가 붙은 SDK User-Agent 를 보냅니다. 1.12 도 같았습니다 |
-| 입력이 이미 `{"input": …}` 이 아니면 감쌈 | `{"input": {}}` 은 한 번 더 감싸고, `AsyncioEndpoint.run` 은 항상 감쌉니다. 1.12 도 같았습니다 |
+| 입력이 이미 `{"input": …}` 이 아니면 감쌈 | `{"input": {}}` 은 한 번 더 감싸고, `AsyncioEndpoint.run` 은 항상 감쌉니다. 1.12 도 같았습니다 — 2.4.1 에서 고쳐짐 (아래) |
 | 호스트는 호출마다 읽음 | `Endpoint` 와 `Job` 은 `RUNPOD_ENDPOINT_BASE_URL` 을 `import runpod` 때 한 번 읽습니다 |
 | CLI 에서 `project` 와 `exec` 가 빠짐 | `config` 도 빠졌습니다 |
+
+### 2.4.0 에서 2.4.1 로
+
+2.4.1 은 2026-12-01 에 PyPI 에 올라왔습니다. 2026-12-07 에 2.4.1 휠을 읽고 2.4.0 과 비교했습니다 ([#172](https://github.com/litkhai/runpod-hols/issues/172)). 소스만 읽었고 실행하지 않았습니다. `api/`, User-Agent 코드, 호스트 설정은 바뀌지 않았습니다.
+
+| | 2.4.1 |
+|---|---|
+| `CANCELLED` | 어디서나 최종 상태. 두 클라이언트의 `stream()` 이 여기서 멈추고, `stream` 키가 없는 최종 응답에서도 실패하지 않습니다 |
+| 입력 감싸기 | `run`, `run_sync`, `AsyncioEndpoint.run` 모두 `input` 키가 없을 때만 감쌉니다. `{"input": {}}` 은 그대로 보냅니다. `{"input": None}` 같은 falsy 값도 더는 감싸지 않습니다 |
+| `run_sync(timeout=…)` | POST 와 폴링을 합친 하나의 벽시계 시간 예산. 그 뒤에 도착한 결과는 `TimeoutError` 를 냅니다 |
+| `job.output(timeout>0)` | 경과 시간을 세며, 상태 요청 하나는 최대 10초. 비동기 `output()` 은 기본값 `0` 에서 예외 대신 동기판처럼 지금 있는 결과를 돌려줍니다 |
+| 재시도 | 클라이언트의 재시도 어댑터 (5회, back-off 1, 408·429) 가 이제 `https://` 에도 붙습니다. 2.4.0 에서는 `http://` 에만 있어 실제 호출은 재시도하지 않았습니다 |
+| CLI SSH | `rp ssh` 가 Pod 호스트 키를 `~/.runpod/known_hosts` 에 고정하고, 바뀐 키는 거부합니다. 전에는 아무 키나 받았습니다 |
 
 ### REST v1 에서 v2 로
 
@@ -547,7 +573,7 @@ SDK 使用 `api.runpod.io` 上的 `/v2` 路径，即 REST v2（[规范](https://
 | | 2.4.0 |
 |---|---|
 | 失败的 job | `run_sync` 和 `job.output()` 在 `FAILED`、`TIMED_OUT`、`CANCELLED` 时抛出 `runpod.error.JobError`（`job_id`、`status`、`error`），2.1 则返回 `None`。对返回 `FAILED` 的桩客户端调用 `run_sync`：`JobError: job j1 FAILED: boom`。原来检查 `None` 的代码现在需要 `try` |
-| `CANCELLED` | `run_sync` 和 `job.output()` 视为最终状态；`stream()` 不是（见“对照 2.4.0 复查”） |
+| `CANCELLED` | `run_sync` 和 `job.output()` 视为最终状态；`stream()` 不是（见“对照 2.4.0 复查”）——2.4.1 已修复（见下） |
 | 凭据 profile | `RUNPOD_PROFILE` 选择 `~/.runpod/config.toml` 中的 profile（用 `rp login --profile NAME` 保存）；未设置时为 `default` |
 | 主机 | 在 `RUNPOD_ENDPOINT_BASE_URL` 之外新增 `RUNPOD_CONSOLE_URL` 和 `RUNPOD_PROXY_DOMAIN`，每次调用时读取 |
 | network volume 文件 | 新增通过 S3 兼容 API 的可续传上传和下载，超过 64 MiB 用 multipart，续传状态在 `~/.runpod/transfers` |
@@ -559,15 +585,28 @@ SDK 使用 `api.runpod.io` 上的 `/v2` 路径，即 REST v2（[规范](https://
 
 | 正文中的说法 | 2.4.0 |
 |---|---|
-| 2.4 中 `CANCELLED` 是最终状态 | 仅对 `run_sync` 和 `job.output()`。`job.stream()` 和异步 `stream()` 仍只在 `COMPLETED`、`FAILED`、`TIMED_OUT` 时停止，因此对已取消的 job 会一直轮询 |
+| 2.4 中 `CANCELLED` 是最终状态 | 仅对 `run_sync` 和 `job.output()`。`job.stream()` 和异步 `stream()` 仍只在 `COMPLETED`、`FAILED`、`TIMED_OUT` 时停止，因此对已取消的 job 会一直轮询——2.4.1 已修复（见下） |
 | `RUNPOD_API_BASE_URL` 指向 GraphQL 控制平面 | 它也是所有 REST v2 调用的基地址：Pod、模板、Serverless、目录、镜像仓库凭据 |
 | 基础设施函数 | 名称不变。`resume_pod(..., gpu_count=…)` 会抛出 `ValueError`；`stop_pod` 和 `terminate_pod` 不再接受 `api_key`；`update_user_settings` 以及镜像仓库凭据的创建和删除改走 REST v2。REST 调用遇 429 会重试：3 次，最多等待 60 秒，超时 30 秒 |
 | `get_pods()` 列出所有在计费的资源 | 只调用一次 `GET /v2/pods`：仅第一页 |
 | 每个客户端调用都带 User-Agent | 仅控制平面调用。`Endpoint`、`Job` 和 `AsyncioEndpoint` 发送 HTTP 库的默认值；1.12 也一样 |
 | worker 流量不带标记 | 带：worker 的 HTTP 会话发送附带 agent 后缀的 SDK User-Agent；1.12 也一样 |
-| 输入若不是 `{"input": …}` 就会被包装 | `{"input": {}}` 会被再包一层，`AsyncioEndpoint.run` 总是包装；1.12 也一样 |
+| 输入若不是 `{"input": …}` 就会被包装 | `{"input": {}}` 会被再包一层，`AsyncioEndpoint.run` 总是包装；1.12 也一样——2.4.1 已修复（见下） |
 | 每次调用都读取主机地址 | `Endpoint` 和 `Job` 只在 `import runpod` 时读取一次 `RUNPOD_ENDPOINT_BASE_URL` |
 | CLI 去掉了 `project` 和 `exec` | `config` 也去掉了 |
+
+### 从 2.4.0 到 2.4.1
+
+2.4.1 于 2026-12-01 发布到 PyPI。2026-12-07 读取 2.4.1 wheel 并与 2.4.0 对比（[#172](https://github.com/litkhai/runpod-hols/issues/172)）；只读源码，未运行。`api/`、User-Agent 代码和主机设置没有变化。
+
+| | 2.4.1 |
+|---|---|
+| `CANCELLED` | 处处都是最终状态：两个客户端的 `stream()` 都会在此停止，最终响应没有 `stream` 键时也不再出错 |
+| 输入包装 | `run`、`run_sync` 和 `AsyncioEndpoint.run` 只在没有 `input` 键时包装；`{"input": {}}` 原样发送。`{"input": None}` 这样的假值也不再被包装 |
+| `run_sync(timeout=…)` | POST 和轮询共用一个墙钟时间预算；超时后才到的结果会抛出 `TimeoutError` |
+| `job.output(timeout>0)` | 按经过的时间计算，每次状态请求最多 10 秒。异步 `output()` 在默认值 `0` 下不再抛异常，而是像同步版一样返回当前结果 |
+| 重试 | 客户端的重试适配器（5 次，back-off 1，针对 408 和 429）现在也挂在 `https://` 上；2.4.0 只挂在 `http://`，所以生产调用从不重试 |
+| CLI SSH | `rp ssh` 把 Pod 主机密钥固定在 `~/.runpod/known_hosts`，拒绝变化的密钥，而不是全部接受 |
 
 ### 从 REST v1 到 v2
 
@@ -759,7 +798,7 @@ SDK は `api.runpod.io` 上の `/v2` パス、つまり REST v2 を使います�
 | | 2.4.0 |
 |---|---|
 | 失敗した job | `run_sync` と `job.output()` は `FAILED`、`TIMED_OUT`、`CANCELLED` で `runpod.error.JobError`（`job_id`、`status`、`error`）を送出します。2.1 は `None` を返していました。`FAILED` を返すスタブで `run_sync` を呼ぶと `JobError: job j1 FAILED: boom`。`None` を確認していたコードには `try` が必要です |
-| `CANCELLED` | `run_sync` と `job.output()` では最終状態です。`stream()` は違います（「2.4.0 で再確認」を参照） |
+| `CANCELLED` | `run_sync` と `job.output()` では最終状態です。`stream()` は違います（「2.4.0 で再確認」を参照）。2.4.1 で修正（下記） |
 | 認証プロファイル | `RUNPOD_PROFILE` が `~/.runpod/config.toml` のプロファイルを選びます（`rp login --profile NAME` で保存）。未設定なら `default` |
 | ホスト | `RUNPOD_ENDPOINT_BASE_URL` に加えて `RUNPOD_CONSOLE_URL` と `RUNPOD_PROXY_DOMAIN` が追加され、呼び出しのたびに読まれます |
 | network volume のファイル | S3 互換 API による再開可能なアップロードとダウンロードが新設されました。64 MiB 超は multipart、再開用の状態は `~/.runpod/transfers` |
@@ -771,15 +810,28 @@ SDK は `api.runpod.io` 上の `/v2` パス、つまり REST v2 を使います�
 
 | 本文の記述 | 2.4.0 |
 |---|---|
-| 2.4 では `CANCELLED` は最終状態 | `run_sync` と `job.output()` だけです。`job.stream()` と非同期の `stream()` は今も `COMPLETED`・`FAILED`・`TIMED_OUT` でしか止まらないので、キャンセルされた job ではポーリングを続けます |
+| 2.4 では `CANCELLED` は最終状態 | `run_sync` と `job.output()` だけです。`job.stream()` と非同期の `stream()` は今も `COMPLETED`・`FAILED`・`TIMED_OUT` でしか止まらないので、キャンセルされた job ではポーリングを続けます。2.4.1 で修正（下記） |
 | `RUNPOD_API_BASE_URL` は GraphQL のコントロールプレーンの向き先 | すべての REST v2 呼び出しのベースでもあります：Pod、テンプレート、Serverless、カタログ、レジストリ |
 | インフラ関数 | 名前は同じです。`resume_pod(..., gpu_count=…)` は `ValueError` を送出し、`stop_pod` と `terminate_pod` は `api_key` を受け取りません。`update_user_settings` とレジストリ認証情報の作成・削除は REST v2 を呼びます。REST 呼び出しは 429 で再試行します：3 回、待ちは最大 60 秒、タイムアウト 30 秒 |
 | `get_pods()` は課金中のものをすべて返す | `GET /v2/pods` を 1 回：最初のページだけ |
 | クライアントのすべての呼び出しに User-Agent が付く | コントロールプレーンの呼び出しだけです。`Endpoint`・`Job`・`AsyncioEndpoint` は HTTP ライブラリの既定値を送ります。1.12 も同じでした |
 | worker の通信には印が付かない | 付きます。worker の HTTP セッションは agent の接尾辞付きの SDK User-Agent を送ります。1.12 も同じでした |
-| 入力がすでに `{"input": …}` でなければ包む | `{"input": {}}` はもう一度包まれ、`AsyncioEndpoint.run` は常に包みます。1.12 も同じでした |
+| 入力がすでに `{"input": …}` でなければ包む | `{"input": {}}` はもう一度包まれ、`AsyncioEndpoint.run` は常に包みます。1.12 も同じでした。2.4.1 で修正（下記） |
 | ホストは呼び出しごとに読む | `Endpoint` と `Job` は `RUNPOD_ENDPOINT_BASE_URL` を `import runpod` のときに一度だけ読みます |
 | CLI から `project` と `exec` が消えた | `config` も消えました |
+
+### 2.4.0 から 2.4.1 へ
+
+2.4.1 は 2026-12-01 に PyPI に公開されました。2026-12-07 に 2.4.1 の wheel を読み、2.4.0 と比較しました（[#172](https://github.com/litkhai/runpod-hols/issues/172)）。ソースを読んだだけで、実行はしていません。`api/`、User-Agent のコード、ホスト設定は変わっていません。
+
+| | 2.4.1 |
+|---|---|
+| `CANCELLED` | どこでも最終状態です。両クライアントの `stream()` はここで止まり、`stream` キーのない最終レスポンスでも失敗しなくなりました |
+| 入力の包み方 | `run`・`run_sync`・`AsyncioEndpoint.run` とも `input` キーがないときだけ包みます。`{"input": {}}` はそのまま送られます。`{"input": None}` のような falsy な値も包まれなくなりました |
+| `run_sync(timeout=…)` | POST とポーリングを合わせた 1 つの実時間の予算です。それを過ぎて届いた結果は `TimeoutError` になります |
+| `job.output(timeout>0)` | 経過時間で数え、状態リクエスト 1 回は最大 10 秒です。非同期の `output()` は既定値 `0` で例外を出さず、同期版と同じく今ある結果を返します |
+| 再試行 | クライアントの再試行アダプター（5 回、back-off 1、408 と 429）が `https://` にも付くようになりました。2.4.0 では `http://` だけで、本番の呼び出しは再試行されませんでした |
+| CLI の SSH | `rp ssh` は Pod のホスト鍵を `~/.runpod/known_hosts` に固定し、変わった鍵を拒否します。以前は何でも受け入れていました |
 
 ### REST v1 から v2 へ
 
