@@ -132,6 +132,21 @@ The same steps after the image bump ([#148](https://github.com/litkhai/runpod-ho
 | Endpoint with `mounts.network` | First job 196 s end to end (cold), `runpod_sdk` 2.4.0 from `/runpod-volume`; second job on the same worker 26 s |
 | Clean up | Pod, endpoint, template and volume deleted |
 
+### Editing on the Pod while the endpoint is live (2026-12-07)
+
+The lab's steps through REST v2 with the Pod kept running while the endpoint served ([#177](https://github.com/litkhai/runpod-hols/issues/177)): volume in EU-RO-1, Pod on an RTX 2000 Ada (`runpod/pytorch` 2.2.0), `runpod` 2.4.0 into `/workspace/app/deps`, the lab's `handler.py` with two additions — a `REV` constant and a read of `data.txt` next to it on each job. Endpoint `idleTimeout` 60 s; the worker was an RTX 4090. About USD 0.25.
+
+| Step | Result |
+|---|---|
+| `pip install --target` onto the network volume | About 14 min (219 s on 2026-11-24) |
+| Job 1, cold | `delayTime` 131 s; `rev` v1, loaded from `/runpod-volume/app/handler.py` |
+| Pod changes `REV` to v2 and writes `data.txt`; job 2, 3 s later, warm | 96 ms; `rev` **v1**, `data` = the line the Pod had just written |
+| Pod overwrites `data.txt`; job 3 at once | 102 ms; `rev` v1, `data` = the new line |
+| Worker idle past the timeout; job 4 | `delayTime` 81 s on the same worker id; `rev` **v2** |
+| Clean up | Endpoint, Pod, template and volume deleted; `currentSpendPerHr` 0 |
+
+A file the Pod writes is visible to the worker on the next job, seconds later, with both mounted at once. The handler code is not: a warm worker keeps the module it imported, so an edit reaches Serverless only when the worker restarts. To roll out an edit, let the worker go idle or scale it to zero.
+
 ### What was run
 
 2026-11-05, Secure Cloud EU-RO-1, RTX 4090, `runpod/pytorch:1.0.7-cu1281-torch291-ubuntu2404`, runpod SDK 1.12.0 on the volume, REST v1.
@@ -146,7 +161,7 @@ The same steps after the image bump ([#148](https://github.com/litkhai/runpod-ho
 | Second job | `delayTime` 47 s, `executionTime` 0.2 s |
 | Clean up | Endpoint and volume deleted at once; template deleted 92 min after the endpoint |
 
-Not run: editing the handler on the Pod while the endpoint is live, a volume shared by a Pod and a worker at the same time, FlashBoot, another data center.
+Not run: FlashBoot, another data center. (Editing on the Pod while the endpoint is live, with the volume mounted by both, ran on 2026-12-07, above.)
 
 ---
 
@@ -278,6 +293,21 @@ python3 lab.py status
 | `mounts.network` 엔드포인트 | 첫 작업 전체 196초 (콜드), `/runpod-volume` 의 `runpod_sdk` 2.4.0. 같은 워커의 두 번째 작업 26초 |
 | 정리 | Pod, 엔드포인트, 템플릿, 볼륨 삭제 |
 
+### 엔드포인트가 살아 있는 동안 Pod 에서 수정하기 (2026-12-07)
+
+엔드포인트가 서빙하는 동안 Pod 을 켜 둔 채로 실습 단계를 REST v2 로 실행했습니다 ([#177](https://github.com/litkhai/runpod-hols/issues/177)). EU-RO-1 볼륨, RTX 2000 Ada Pod (`runpod/pytorch` 2.2.0), `/workspace/app/deps` 에 `runpod` 2.4.0, 실습의 `handler.py` 에 두 가지를 더함 — `REV` 상수와, 작업마다 옆의 `data.txt` 를 읽는 코드. 엔드포인트 `idleTimeout` 60초, 워커는 RTX 4090. 약 USD 0.25.
+
+| 단계 | 결과 |
+|---|---|
+| 네트워크 볼륨에 `pip install --target` | 약 14분 (2026-11-24 에는 219초) |
+| 작업 1, 콜드 | `delayTime` 131초. `rev` v1, `/runpod-volume/app/handler.py` 에서 로드 |
+| Pod 이 `REV` 를 v2 로 바꾸고 `data.txt` 작성. 3초 뒤 작업 2 (따뜻함) | 96 ms. `rev` **v1**, `data` 는 Pod 이 방금 쓴 줄 |
+| Pod 이 `data.txt` 를 덮어씀. 곧바로 작업 3 | 102 ms. `rev` v1, `data` 는 새 줄 |
+| 워커가 타임아웃을 넘겨 유휴. 작업 4 | 같은 워커 id 에서 `delayTime` 81초. `rev` **v2** |
+| 정리 | 엔드포인트, Pod, 템플릿, 볼륨 삭제. `currentSpendPerHr` 0 |
+
+둘이 동시에 마운트한 상태에서 Pod 이 쓴 파일은 몇 초 뒤 다음 작업에서 워커에 보입니다. 핸들러 코드는 그렇지 않습니다. 따뜻한 워커는 이미 import 한 모듈을 계속 쓰므로, 수정은 워커가 다시 시작할 때에야 Serverless 에 반영됩니다. 수정을 내보내려면 워커를 유휴로 두거나 0 으로 줄이세요.
+
 ### 실행 내역
 
 2026-11-05, Secure Cloud EU-RO-1, RTX 4090, `runpod/pytorch:1.0.7-cu1281-torch291-ubuntu2404`, 볼륨에 runpod SDK 1.12.0, REST v1.
@@ -292,4 +322,4 @@ python3 lab.py status
 | 두 번째 작업 | `delayTime` 47초, `executionTime` 0.2초 |
 | 정리 | 엔드포인트와 볼륨은 바로 삭제. 템플릿은 엔드포인트 삭제 92분 뒤 삭제 |
 
-실행하지 않은 것: 엔드포인트가 살아 있는 동안 Pod 에서 핸들러 수정, Pod 과 워커가 동시에 쓰는 볼륨, FlashBoot, 다른 데이터센터.
+실행하지 않은 것: FlashBoot, 다른 데이터센터. (엔드포인트가 살아 있는 동안 둘이 함께 마운트한 볼륨에서 Pod 으로 수정하기는 2026-12-07 에 실행했다. 위 참고.)
