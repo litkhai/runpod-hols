@@ -6,6 +6,8 @@
 <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
 <meta name="description" content="{{ page.description | default: site.description }}">
 <meta name="theme-color" content="#08080c">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/favicon-32.png' | relative_url }}">
+<link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">
 <!-- Applied before first paint so a saved light theme does not flash dark.
      첫 페인트 전에 적용해 라이트 테마 저장 시 다크가 번쩍이지 않게 한다. -->
 <script>
