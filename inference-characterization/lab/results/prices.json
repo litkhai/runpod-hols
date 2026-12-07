@@ -11,5 +11,9 @@
   "H100_PCIe": 2.89,
   "L4": 0.49,
   "RTX_4090_v2": 0.89,
-  "RTX_3090_community": 0.22
+  "RTX_3090_community": 0.22,
+  "A100_SXM_80GB_seeded": 2.19,
+  "H100_SXM_seeded": 4.39,
+  "H200_seeded": 5.29,
+  "RTX_3090_community_2": 0.22
 }

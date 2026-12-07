@@ -42,7 +42,7 @@ Use cases ([`lab/use_cases.json`](./lab/use_cases.json)):
 | rag | 4096 | 256 | 0.5, 1, 2, 4, 8 | TTFT ≤ 2000 ms, TPOT ≤ 50 ms |
 | summarize | 2048 | 1024 | 0.5, 1, 2, 4 | TTFT ≤ 2000 ms, TPOT ≤ 60 ms |
 
-The dataset is `random`: lengths and arrival rate define a use case, not prompt content. Each run now gets its own seed; the published results used one fixed seed, which let GPUs with a large KV cache serve later runs from vLLM's prefix cache ([FINDINGS C21](./FINDINGS.md)). The per-run seed has not been re-run yet. `--ignore-eos` makes every request generate exactly the output length (vLLM 0.31.0 already forces it for `random`; `vllm/benchmarks/serve.py`).
+The dataset is `random`: lengths and arrival rate define a use case, not prompt content. Each run now gets its own seed; the published results used one fixed seed, which let GPUs with a large KV cache serve later runs from vLLM's prefix cache ([FINDINGS C21](./FINDINGS.md)). The per-run seed was run on A100 SXM, H100 SXM and H200 on 2026-12-07 (FINDINGS C39). `--ignore-eos` makes every request generate exactly the output length (vLLM 0.31.0 already forces it for `random`; `vllm/benchmarks/serve.py`).
 
 ### Files
 
@@ -154,7 +154,7 @@ Raw results: [`lab/results/`](./lab/results). Profile table: [`lab/results/PROFI
 | rag | 4096 | 256 | 0.5, 1, 2, 4, 8 | TTFT ≤ 2000 ms, TPOT ≤ 50 ms |
 | summarize | 2048 | 1024 | 0.5, 1, 2, 4 | TTFT ≤ 2000 ms, TPOT ≤ 60 ms |
 
-데이터셋은 `random`이다. 유즈케이스는 프롬프트 내용이 아니라 길이와 도착률로 정의된다. 이제 실행마다 다른 시드를 쓴다. 공개된 결과는 고정 시드 하나로 돌렸고, 그래서 KV 캐시가 큰 GPU가 이후 실행을 vLLM 프리픽스 캐시로 처리했다([FINDINGS C21](./FINDINGS.md)). 실행별 시드로는 아직 다시 돌리지 않았다. `--ignore-eos`로 모든 요청이 정확히 출력 길이만큼 생성한다(vLLM 0.31.0은 `random`에서 이미 강제한다. `vllm/benchmarks/serve.py`).
+데이터셋은 `random`이다. 유즈케이스는 프롬프트 내용이 아니라 길이와 도착률로 정의된다. 이제 실행마다 다른 시드를 쓴다. 공개된 결과는 고정 시드 하나로 돌렸고, 그래서 KV 캐시가 큰 GPU가 이후 실행을 vLLM 프리픽스 캐시로 처리했다([FINDINGS C21](./FINDINGS.md)). 실행별 시드로는 2026-12-07에 A100 SXM, H100 SXM, H200에서 다시 돌렸다(FINDINGS C39). `--ignore-eos`로 모든 요청이 정확히 출력 길이만큼 생성한다(vLLM 0.31.0은 `random`에서 이미 강제한다. `vllm/benchmarks/serve.py`).
 
 ### 파일
 

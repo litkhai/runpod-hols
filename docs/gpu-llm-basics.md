@@ -239,7 +239,7 @@ AdamW keeps two pieces of history for every parameter — **m**, a running mean 
 GQA buys a 4× reduction, which is why every recent model uses GQA or MQA; an FP8 KV cache halves it again.
 
 <div class="note" markdown="1">
-**Measured here.** The inference sweep ([FINDINGS](https://github.com/litkhai/runpod-hols/blob/main/inference-characterization/FINDINGS.md)) ran one vLLM image on nine GPU types. vLLM's preemption counter — requests evicted because the KV cache filled up — rose **only on the three GPUs with the smallest KV cache**: RTX 4090, L4 and L40 (C6). On A100, H100 and H200, whose KV cache holds over a million tokens, 97–100% of prompt tokens were served from the prefix cache (C21). Re-run on REST v2 on 2026-11-26 on an RTX 4090, the same sweep ran end to end with figures in October's range (C37).
+**Measured here.** The inference sweep ([FINDINGS](https://github.com/litkhai/runpod-hols/blob/main/inference-characterization/FINDINGS.md)) ran one vLLM image on nine GPU types. vLLM's preemption counter — requests evicted because the KV cache filled up — rose **only on the three GPUs with the smallest KV cache**: RTX 4090, L4 and L40 (C6). On A100, H100 and H200, whose KV cache holds over a million tokens, 97–100% of prompt tokens were served from the prefix cache (C21). Re-run with a different seed per run on 2026-12-07, the hits fell to 0–1%: H200 still met the SLO at every rate, H100 SXM missed `rag` at 8 req/s and A100 SXM missed `rag` from 2 req/s (C39). Re-run on REST v2 on 2026-11-26 on an RTX 4090, the same sweep ran end to end with figures in October's range (C37).
 </div>
 
 ### The five workloads
@@ -806,7 +806,7 @@ AdamW 는 파라미터 하나하나마다 이력 두 개를 기억합니다 — 
 GQA 가 4배를 절감합니다. 최신 모델이 전부 GQA 또는 MQA 를 쓰는 이유이고, KV 캐시를 FP8 로 하면 한 번 더 절반입니다.
 
 <div class="note" markdown="1">
-**여기서 측정한 것.** 추론 스윕([FINDINGS](https://github.com/litkhai/runpod-hols/blob/main/inference-characterization/FINDINGS.md))은 vLLM 이미지 하나를 GPU 9종에서 돌렸습니다. vLLM 의 preemption 카운터 — KV 캐시가 가득 차 밀려난 요청 수 — 는 **KV 캐시가 가장 작은 GPU 세 종에서만** 올랐습니다: RTX 4090, L4, L40 (C6). KV 캐시가 100만 토큰 이상 들어가는 A100, H100, H200 에서는 프롬프트 토큰의 97–100% 가 프리픽스 캐시에서 처리됐습니다 (C21). 2026-11-26 REST v2 로 RTX 4090 에서 다시 돌린 같은 스윕은 처음부터 끝까지 돌았고 수치는 10월 범위 안이었습니다 (C37).
+**여기서 측정한 것.** 추론 스윕([FINDINGS](https://github.com/litkhai/runpod-hols/blob/main/inference-characterization/FINDINGS.md))은 vLLM 이미지 하나를 GPU 9종에서 돌렸습니다. vLLM 의 preemption 카운터 — KV 캐시가 가득 차 밀려난 요청 수 — 는 **KV 캐시가 가장 작은 GPU 세 종에서만** 올랐습니다: RTX 4090, L4, L40 (C6). KV 캐시가 100만 토큰 이상 들어가는 A100, H100, H200 에서는 프롬프트 토큰의 97–100% 가 프리픽스 캐시에서 처리됐습니다 (C21). 2026-12-07 실행마다 시드를 바꿔 다시 돌리자 적중률이 0–1% 로 떨어졌고, H200 은 여전히 모든 요청률에서 SLO 를 충족했지만 H100 SXM 은 `rag` 8 req/s 에서, A100 SXM 은 `rag` 2 req/s 부터 충족하지 못했습니다 (C39). 2026-11-26 REST v2 로 RTX 4090 에서 다시 돌린 같은 스윕은 처음부터 끝까지 돌았고 수치는 10월 범위 안이었습니다 (C37).
 </div>
 
 ### 다섯 가지 작업
@@ -1373,7 +1373,7 @@ AdamW 为每个参数保留两份历史——**m**，近期梯度的滑动平均
 GQA 带来 4 倍的缩减，这就是近期模型都采用 GQA 或 MQA 的原因；FP8 KV cache 还能再减半。
 
 <div class="note" markdown="1">
-**此处实测。** 推理扫描实验（[FINDINGS](https://github.com/litkhai/runpod-hols/blob/main/inference-characterization/FINDINGS.md)）在九种 GPU 上运行了同一个 vLLM 镜像。vLLM 的抢占计数器——因 KV cache 占满而被驱逐的请求——**只在 KV cache 最小的三种 GPU 上上升**：RTX 4090、L4 和 L40（C6）。在 KV cache 能容纳超过一百万 token 的 A100、H100 和 H200 上，97–100% 的提示词 token 由 prefix cache 提供（C21）。2026-11-26 在 RTX 4090 上用 REST v2 重新运行同一扫描，端到端跑通，数值在 10 月的范围内（C37）。
+**此处实测。** 推理扫描实验（[FINDINGS](https://github.com/litkhai/runpod-hols/blob/main/inference-characterization/FINDINGS.md)）在九种 GPU 上运行了同一个 vLLM 镜像。vLLM 的抢占计数器——因 KV cache 占满而被驱逐的请求——**只在 KV cache 最小的三种 GPU 上上升**：RTX 4090、L4 和 L40（C6）。在 KV cache 能容纳超过一百万 token 的 A100、H100 和 H200 上，97–100% 的提示词 token 由 prefix cache 提供（C21）。2026-12-07 改为每次运行使用不同种子重新运行后，命中率降到 0–1%：H200 在所有请求速率下仍满足 SLO，H100 SXM 在 `rag` 8 req/s 未满足，A100 SXM 从 `rag` 2 req/s 起未满足（C39）。2026-11-26 在 RTX 4090 上用 REST v2 重新运行同一扫描，端到端跑通，数值在 10 月的范围内（C37）。
 </div>
 
 ### 五种工作负载
@@ -1940,7 +1940,7 @@ AdamW はすべてのパラメータについて 2 つの履歴を保持しま�
 GQA で 4 分の 1 になります。最近のモデルがすべて GQA か MQA を使うのはこのためで、FP8 の KV キャッシュにするとさらに半分になります。
 
 <div class="note" markdown="1">
-**ここで測定したもの。** 推論スイープ（[FINDINGS](https://github.com/litkhai/runpod-hols/blob/main/inference-characterization/FINDINGS.md)）は、1 つの vLLM イメージを 9 種類の GPU で実行しました。vLLM のプリエンプションカウンタ（KV キャッシュが満杯になって追い出されたリクエスト）が増えたのは、**KV キャッシュが最も小さい 3 つの GPU だけ**でした。RTX 4090、L4、L40 です（C6）。KV キャッシュが 100 万トークン以上を保持する A100、H100、H200 では、プロンプトトークンの 97–100% がプレフィックスキャッシュから提供されました（C21）。2026-11-26 に REST v2 で RTX 4090 上で同じスイープを再実行すると、エンドツーエンドで動き、数値は 10 月の範囲内でした（C37）。
+**ここで測定したもの。** 推論スイープ（[FINDINGS](https://github.com/litkhai/runpod-hols/blob/main/inference-characterization/FINDINGS.md)）は、1 つの vLLM イメージを 9 種類の GPU で実行しました。vLLM のプリエンプションカウンタ（KV キャッシュが満杯になって追い出されたリクエスト）が増えたのは、**KV キャッシュが最も小さい 3 つの GPU だけ**でした。RTX 4090、L4、L40 です（C6）。KV キャッシュが 100 万トークン以上を保持する A100、H100、H200 では、プロンプトトークンの 97–100% がプレフィックスキャッシュから提供されました（C21）。2026-12-07 に実行ごとに異なるシードで再実行するとヒット率は 0–1% に下がり、H200 はすべてのリクエストレートで SLO を満たしましたが、H100 SXM は `rag` 8 req/s で、A100 SXM は `rag` 2 req/s から満たしませんでした（C39）。2026-11-26 に REST v2 で RTX 4090 上で同じスイープを再実行すると、エンドツーエンドで動き、数値は 10 月の範囲内でした（C37）。
 </div>
 
 ### 5 つのワークロード
