@@ -1,0 +1,32 @@
+{
+  "runpod_env": {
+    "RUNPOD_CPU_COUNT": "20",
+    "RUNPOD_DC_ID": "EUR-IS-3",
+    "RUNPOD_GPU_COUNT": "1",
+    "RUNPOD_GPU_NAME": "NVIDIA+H100+80GB+HBM3",
+    "RUNPOD_MEM_GB": "188",
+    "RUNPOD_POD_HOSTNAME": "dcpsb6siucad2r-6441110d",
+    "RUNPOD_POD_ID": "dcpsb6siucad2r",
+    "RUNPOD_PROXY_BASE": "proxy.runpod.net"
+  },
+  "gpus": [
+    {
+      "index": "0",
+      "name": "NVIDIA H100 80GB HBM3",
+      "uuid": "GPU-c2170ed2-0315-bbc8-a2ba-5a7591e910d1",
+      "driver": "595.112.07",
+      "mem_mib": "81559",
+      "pcie_gen": "5",
+      "pcie_gen_max": "5",
+      "pcie_width": "16",
+      "pcie_width_max": "16",
+      "sm_clock_max_mhz": "1980",
+      "power_limit_w": "700.00"
+    }
+  ],
+  "nvlink_topology": "\tGPU0\tNIC0\tNIC1\tNIC2\tNIC3\tNIC4\tNIC5\tNIC6\tNIC7\tCPU Affinity\tNUMA Affinity\tGPU NUMA ID\nGPU0\t X \tPHB\tPHB\tPHB\tPHB\tPHB\tPHB\tPHB\tPHB\t0-79\t0\t\tN/A\nNIC0\tPHB\t X \tPHB\tPHB\tPHB\tPHB\tPHB\tPHB\tPHB\t\t\t\t\nNIC1\tPHB\tPHB\t X \tPHB\tPHB\tPHB\tPHB\tPHB\tPHB\t\t\t\t\nNIC2\tPHB\tPHB\tPHB\t X \tPHB\tPHB\tPHB\tPHB\tPHB\t\t\t\t\nNIC3\tPHB\tPHB\tPHB\tPHB\t X \tPHB\tPHB\tPHB\tPHB\t\t\t\t\nNIC4\tPHB\tPHB\tPHB\tPHB\tPHB\t X \tPHB\tPHB\tPHB\t\t\t\t\nNIC5\tPHB\tPHB\tPHB\tPHB\tPHB\tPHB\t X \tPHB\tPHB\t\t\t\t\nNIC6\tPHB\tPHB\tPHB\tPHB\tPHB\tPHB\tPHB\t X \tPHB\t\t\t\t\nNIC7\tPHB\tPHB\tPHB\tPHB\tPHB\tPHB\tPHB\tPHB\t X \t\t\t\t\n\nLegend:\n\n  X    = Self\n  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)\n  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node\n  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)\n  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)\n  PIX  = Connection traversing at most a single PCIe bridge\n  NV#  = Connection traversing a bonded set of # NVLinks\n\nNIC Legend:\n\n  NIC0: mlx5_0\n  NIC1: mlx5_1\n  NIC2: mlx5_2\n  NIC3: mlx5_3\n  NIC4: mlx5_4\n  NIC5: mlx5_5\n  NIC6: mlx5_6\n  NIC7: mlx5_7",
+  "cpu": "CPU(s): 160\nModel name: Intel(R) Xeon(R) Platinum 8468\nThread(s) per core: 2\nSocket(s): 2\nNUMA node(s): 2",
+  "cuda": "CUDA Version: 13.2",
+  "vllm_version": "0.31.0",
+  "kernel": "6.8.0-149-generic"
+}

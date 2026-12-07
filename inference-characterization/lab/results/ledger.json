@@ -174,5 +174,49 @@
     "usd": 1.456,
     "status": "done",
     "ended": "2026-11-27T00:34:53+0900"
+  },
+  {
+    "label": "RTX_3090_community_2",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "cloud": "COMMUNITY",
+    "pod_id": "4l1nulm54b0plq",
+    "usd_per_hr": 0.22,
+    "hours": 0.409,
+    "usd": 0.09,
+    "status": "done",
+    "ended": "2026-12-07T11:27:55+0900"
+  },
+  {
+    "label": "H200_seeded",
+    "gpu": "NVIDIA H200",
+    "cloud": "SECURE",
+    "pod_id": "1wmmixxk1uu0io",
+    "usd_per_hr": 5.29,
+    "hours": 0.733,
+    "usd": 3.878,
+    "status": "done",
+    "ended": "2026-12-07T11:47:03+0900"
+  },
+  {
+    "label": "A100_SXM_80GB_seeded",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "cloud": "SECURE",
+    "pod_id": "wnwyiq2dsvt798",
+    "usd_per_hr": 2.19,
+    "hours": 0.766,
+    "usd": 1.678,
+    "status": "done",
+    "ended": "2026-12-07T11:48:22+0900"
+  },
+  {
+    "label": "H100_SXM_seeded",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "cloud": "SECURE",
+    "pod_id": "dcpsb6siucad2r",
+    "usd_per_hr": 4.39,
+    "hours": 0.823,
+    "usd": 3.611,
+    "status": "done",
+    "ended": "2026-12-07T11:52:05+0900"
   }
 ]

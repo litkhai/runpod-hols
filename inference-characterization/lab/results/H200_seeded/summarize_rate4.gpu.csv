@@ -1,0 +1,56 @@
+timestamp, index, utilization.gpu [%], utilization.memory [%], power.draw [W], clocks.current.sm [MHz], temperature.gpu, clocks_event_reasons.hw_slowdown, clocks_event_reasons.hw_thermal_slowdown, clocks_event_reasons.sw_thermal_slowdown, clocks_event_reasons.sw_power_cap
+2026/12/07 02:44:02.542, 0, 0, 0, 374.94, 1980, 57, Not Active, Not Active, Not Active, Not Active
+2026/12/07 02:44:03.549, 0, 0, 0, 139.24, 1980, 55, Not Active, Not Active, Not Active, Not Active
+2026/12/07 02:44:04.549, 0, 0, 0, 137.88, 1980, 55, Not Active, Not Active, Not Active, Not Active
+2026/12/07 02:44:05.549, 0, 0, 0, 136.65, 1980, 54, Not Active, Not Active, Not Active, Not Active
+2026/12/07 02:44:06.549, 0, 0, 0, 135.93, 1980, 54, Not Active, Not Active, Not Active, Not Active
+2026/12/07 02:44:07.549, 0, 0, 0, 135.48, 1980, 53, Not Active, Not Active, Not Active, Not Active
+2026/12/07 02:44:08.549, 0, 0, 0, 135.11, 1980, 53, Not Active, Not Active, Not Active, Not Active
+2026/12/07 02:44:09.549, 0, 0, 0, 134.74, 1980, 53, Not Active, Not Active, Not Active, Not Active
+2026/12/07 02:44:10.549, 0, 0, 0, 134.46, 1980, 52, Not Active, Not Active, Not Active, Not Active
+2026/12/07 02:44:11.550, 0, 0, 0, 134.23, 1980, 52, Not Active, Not Active, Not Active, Not Active
+2026/12/07 02:44:12.550, 0, 0, 0, 133.98, 1980, 52, Not Active, Not Active, Not Active, Not Active
+2026/12/07 02:44:13.550, 0, 100, 80, 289.49, 1965, 56, Not Active, Not Active, Not Active, Active
+2026/12/07 02:44:14.550, 0, 100, 80, 561.75, 1965, 59, Not Active, Not Active, Not Active, Active
+2026/12/07 02:44:15.550, 0, 100, 71, 602.30, 1965, 61, Not Active, Not Active, Not Active, Active
+2026/12/07 02:44:16.550, 0, 100, 79, 599.15, 1980, 61, Not Active, Not Active, Not Active, Not Active
+2026/12/07 02:44:17.550, 0, 100, 78, 591.26, 1965, 62, Not Active, Not Active, Not Active, Active
+2026/12/07 02:44:18.550, 0, 100, 58, 642.36, 1965, 64, Not Active, Not Active, Not Active, Active
+2026/12/07 02:44:19.550, 0, 100, 55, 639.15, 1905, 66, Not Active, Not Active, Not Active, Active
+2026/12/07 02:44:20.551, 0, 100, 81, 651.28, 1965, 64, Not Active, Not Active, Not Active, Active
+2026/12/07 02:44:21.551, 0, 100, 81, 631.50, 1980, 64, Not Active, Not Active, Not Active, Not Active
+2026/12/07 02:44:22.551, 0, 100, 79, 624.91, 1980, 64, Not Active, Not Active, Not Active, Not Active
+2026/12/07 02:44:23.551, 0, 100, 79, 633.11, 1965, 64, Not Active, Not Active, Not Active, Active
+2026/12/07 02:44:24.551, 0, 100, 60, 653.19, 1590, 65, Not Active, Not Active, Not Active, Active
+2026/12/07 02:44:25.551, 0, 100, 79, 625.99, 1605, 69, Not Active, Not Active, Not Active, Active
+2026/12/07 02:44:26.551, 0, 100, 80, 655.32, 1635, 65, Not Active, Not Active, Not Active, Active
+2026/12/07 02:44:27.551, 0, 100, 74, 627.61, 1965, 65, Not Active, Not Active, Not Active, Active
+2026/12/07 02:44:28.551, 0, 100, 60, 655.56, 1575, 65, Not Active, Not Active, Not Active, Active
+2026/12/07 02:44:29.551, 0, 100, 81, 642.60, 1980, 66, Not Active, Not Active, Not Active, Not Active
+2026/12/07 02:44:30.551, 0, 100, 81, 639.34, 1980, 65, Not Active, Not Active, Not Active, Not Active
+2026/12/07 02:44:31.552, 0, 100, 72, 641.23, 1965, 66, Not Active, Not Active, Not Active, Active
+2026/12/07 02:44:32.552, 0, 100, 81, 655.60, 1965, 66, Not Active, Not Active, Not Active, Active
+2026/12/07 02:44:33.552, 0, 100, 67, 636.53, 1890, 68, Not Active, Not Active, Not Active, Active
+2026/12/07 02:44:34.552, 0, 100, 60, 638.53, 1965, 66, Not Active, Not Active, Not Active, Active
+2026/12/07 02:44:35.552, 0, 100, 80, 630.59, 1965, 66, Not Active, Not Active, Not Active, Active
+2026/12/07 02:44:36.552, 0, 100, 80, 629.32, 1965, 65, Not Active, Not Active, Not Active, Active
+2026/12/07 02:44:37.552, 0, 100, 79, 642.03, 1965, 66, Not Active, Not Active, Not Active, Active
+2026/12/07 02:44:38.552, 0, 100, 79, 621.26, 1980, 66, Not Active, Not Active, Not Active, Not Active
+2026/12/07 02:44:39.553, 0, 100, 46, 643.84, 1620, 70, Not Active, Not Active, Not Active, Active
+2026/12/07 02:44:40.553, 0, 100, 64, 637.12, 1935, 67, Not Active, Not Active, Not Active, Active
+2026/12/07 02:44:41.553, 0, 100, 81, 654.00, 1965, 66, Not Active, Not Active, Not Active, Active
+2026/12/07 02:44:42.553, 0, 100, 80, 639.22, 1980, 66, Not Active, Not Active, Not Active, Not Active
+2026/12/07 02:44:43.553, 0, 100, 80, 648.98, 1725, 66, Not Active, Not Active, Not Active, Active
+2026/12/07 02:44:44.553, 0, 100, 81, 648.75, 1560, 66, Not Active, Not Active, Not Active, Active
+2026/12/07 02:44:45.553, 0, 100, 80, 671.56, 1965, 67, Not Active, Not Active, Not Active, Active
+2026/12/07 02:44:46.553, 0, 100, 82, 680.06, 1590, 67, Not Active, Not Active, Not Active, Active
+2026/12/07 02:44:47.553, 0, 100, 82, 653.97, 1980, 67, Not Active, Not Active, Not Active, Not Active
+2026/12/07 02:44:48.553, 0, 100, 66, 671.62, 1965, 67, Not Active, Not Active, Not Active, Active
+2026/12/07 02:44:49.554, 0, 100, 80, 646.71, 1980, 67, Not Active, Not Active, Not Active, Not Active
+2026/12/07 02:44:50.554, 0, 100, 81, 668.52, 1980, 67, Not Active, Not Active, Not Active, Not Active
+2026/12/07 02:44:51.554, 0, 100, 80, 650.90, 1980, 67, Not Active, Not Active, Not Active, Not Active
+2026/12/07 02:44:52.554, 0, 100, 80, 632.10, 1980, 66, Not Active, Not Active, Not Active, Not Active
+2026/12/07 02:44:53.554, 0, 100, 82, 599.06, 1980, 64, Not Active, Not Active, Not Active, Not Active
+2026/12/07 02:44:54.554, 0, 100, 79, 572.70, 1980, 64, Not Active, Not Active, Not Active, Not Active
+2026/12/07 02:44:55.554, 0, 100, 81, 550.32, 1980, 63, Not Active, Not Active, Not Active, Not Active
+2026/12/07 02:44:56.554, 0, 0, 0, 447.69, 1980, 58, Not Active, Not Active, Not Active, Not Active
