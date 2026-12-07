@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "jekyll",
   "installCommand": "bundle install",
-  "buildCommand": "bundle exec jekyll build",
+  "buildCommand": "bash _bin/last-modified.sh && bundle exec jekyll build",
   "outputDirectory": "_site",
   "headers": [
     {
