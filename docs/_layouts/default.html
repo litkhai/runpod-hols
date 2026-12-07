@@ -150,6 +150,14 @@
 
   <main class="content">
     {{ content }}
+    {%- comment -%} English only, as the footer. Written at build time by
+    _bin/last-modified.sh; absent when git history was not available.
+    영문만. 빌드 때 _bin/last-modified.sh 가 쓴다. git 기록이 없으면 생략된다. {%- endcomment -%}
+    {%- assign modified = site.data.last_modified[page.path] -%}
+    {%- if modified %}
+    <p class="page-modified">Last modified {{ modified }} ·
+      <a href="{{ site.repo_url }}/commits/main/docs/{{ page.path }}">History</a></p>
+    {%- endif %}
   </main>
 
 </div>

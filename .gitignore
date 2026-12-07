@@ -75,3 +75,7 @@ inference-characterization/ONE-PAGER-SEND.md
 # Vercel local link and build cache
 .vercel/
 docs/.jekyll-cache/
+
+# Generated at build time by docs/_bin/last-modified.sh
+# docs/_bin/last-modified.sh 가 빌드 때 만든다
+docs/_data/last_modified.json

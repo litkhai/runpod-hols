@@ -599,6 +599,16 @@ th { background: var(--bg-soft); font-weight: 600; }
 .badge.planned { background: var(--accent-soft); color: var(--accent); }
 .badge.tbd { background: var(--warn-bg); color: var(--warn-border); }
 
+/* --- Page last-modified line ----------------------------------------- */
+
+.page-modified {
+  margin-top: 48px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--fg-muted);
+}
+
 /* --- Footer --------------------------------------------------------- */
 
 .site-footer {

@@ -28,6 +28,11 @@ repeats everything on the pull request.
 
 - **No local Jekyll.** Rendering is verified by pushing and fetching the
   deployed page.
+- **Page dates come from git at build time.** `docs/_bin/last-modified.sh` runs
+  before `jekyll build` on Vercel and writes the gitignored
+  `docs/_data/last_modified.json`; a shallow clone it cannot deepen shows no date,
+  not a wrong one. It is the page's last change, not a verification date — those
+  stay per claim in the text.
 - **Select workflow runs by `headSha`.** Listing the newest run right after a
   push returns the previous commit's often enough to mislead.
 - **Stuck deploy:** `gh run cancel <id>`, then
