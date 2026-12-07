@@ -58,6 +58,5 @@ Tracked as issues — [all open](https://github.com/litkhai/runpod-hols/issues) 
 [needs a re-run](https://github.com/litkhai/runpod-hols/issues?q=is%3Aopen+label%3Are-verify) ·
 [new labs](https://github.com/litkhai/runpod-hols/issues?q=is%3Aopen+label%3Aenhancement).
 
-- [#184](https://github.com/litkhai/runpod-hols/issues/184) — large-KV GPUs without prefix-cache reuse (C21); paid, estimate in the issue
-- [#185](https://github.com/litkhai/runpod-hols/issues/185) — C5 and C6 on Community Cloud; paid, estimate in the issue
+- No open issues on 2026-12-07; [#184](https://github.com/litkhai/runpod-hols/issues/184) and [#185](https://github.com/litkhai/runpod-hols/issues/185) were run and closed that day (C39, C40).
 - [#52](https://github.com/litkhai/runpod-hols/issues/52) (A100 cluster, host PCIe faults) stays recorded as a failure; multi-node over InfiniBand was shown on H100 SXM instead ([#19](https://github.com/litkhai/runpod-hols/issues/19)).
