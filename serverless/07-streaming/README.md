@@ -37,7 +37,7 @@ python3 stream.py <endpoint_id> --chunks 200 --every 0.02 --runs 3 --out results
 
 - **`/stream` is a long poll.** Each call waited for new chunks and returned as soon as there were some — one per call at 0.5 s spacing, four or five at 20 ms. No need to sleep between calls.
 - **Each chunk reached the client about a third to half a second after it was made.** Fine for a chat UI; it sets a floor on time to first token on top of `delayTime`.
-- **Every `yield` cost the handler about 45–55 ms.** Two hundred 20 ms chunks took 13 s instead of 4 s: the generator was held up after each yield. A model producing 50 tokens per second and yielding each token would be throttled to under 15. **Yield groups of tokens**, not single ones.
+- **Every `yield` cost the handler about 45–55 ms** (25–110 ms across hosts on 2026-12-10, below). Two hundred 20 ms chunks took 13 s instead of 4 s: the generator was held up after each yield. A model producing 50 tokens per second and yielding each token would be throttled to under 15. **Yield groups of tokens**, not single ones.
 - **`/runsync` does not stream.** With `return_aggregate_stream` it returns the full list of chunks once the generator is done, and so does the final `/status`.
 - Right after the env change one job still landed on an old, non-streaming worker and came back as a plain result. Wait for the workers to roll over before measuring.
 
@@ -55,6 +55,28 @@ Same runs with the probe built on `runpod==2.4.0`, on a REST-created CPU endpoin
 | `/runsync` of the same input | 11.5 s | 13.8 s |
 
 The first chunk came about 0.6 s sooner because a warm worker picked the job up in 0.1 s instead of 0.8 s. The rest did not change: chunks still took a third to half a second to reach the client, and **each `yield` still cost about 45–50 ms** — 200 chunks still took 13.4 s for 4 s of sleeps.
+
+### Re-run on SDK 2.4.1 (2026-12-10)
+
+Same runs, with the probe worker (`handler.py` unchanged) on `runpod==2.4.1`, installed at start on `python:3.11-slim` (no new image), on REST v2 endpoints: CPU `cpu3c` 2 vCPU, `QUEUE_DELAY` 4 s, idle timeout 5 s, FlashBoot `OFF` read back ([#196](https://github.com/litkhai/runpod-hols/issues/196)); `HANDLER_KIND=stream`, one worker. Results in `results/sdk2.4.1_*.json`.
+
+| | 20 chunks × 0.5 s | 200 chunks × 20 ms |
+|---|---|---|
+| First chunk, warm worker | 1.05–1.07 s | 0.73–0.83 s |
+| `delayTime`, warm | 0.14–0.16 s | 0.14–0.18 s |
+| Handler time for the chunks | 12.1–12.5 s | **25.2–25.7 s** |
+| `/runsync` of the same input | 12.9 s | 27.8 s |
+
+**The 200 chunks took twice as long, and the host was the cause, not the SDK.** Controls the same day, 200 × 20 ms on one worker each (`results/sdk2.4.1_controls_200x0.02.json`):
+
+| SDK | CPU | Handler time |
+|---|---|---|
+| 2.4.0 | `cpu3c` | 8.7–9.5 s |
+| 2.4.1 | `cpu5g` | 13.1 s |
+| 2.4.0 | `cpu3c`, run alongside the next row | 24.0–25.6 s |
+| 2.4.1 | `cpu3c` | 24.1–25.8 s |
+
+Each `yield` cost 25–110 ms depending on the worker's host; 45–55 ms on 2026-11-07 and 11-25 was one point in that range.
 
 ---
 
@@ -91,7 +113,7 @@ python3 stream.py <endpoint_id> --chunks 200 --every 0.02 --runs 3 --out results
 
 - **`/stream` 은 롱 폴링이다.** 호출마다 새 청크를 기다렸다가 생기는 대로 돌아왔다 — 0.5초 간격이면 한 번에 하나, 20 ms 간격이면 네다섯 개. 호출 사이에 sleep 할 필요가 없다.
 - **청크는 만들어진 뒤 0.3–0.5초쯤 지나 클라이언트에 닿았다.** 채팅 UI 에는 충분하지만, `delayTime` 위에 첫 토큰 시간의 바닥을 깐다.
-- **`yield` 한 번에 핸들러가 약 45–55 ms 를 썼다.** 20 ms 청크 200개가 4초가 아니라 13초 걸렸다 — yield 할 때마다 제너레이터가 멈춰 있었다. 초당 50 토큰을 만드는 모델이 토큰마다 yield 하면 초당 15 토큰 아래로 묶인다. **토큰을 묶어서 yield 하자.**
+- **`yield` 한 번에 핸들러가 약 45–55 ms 를 썼다** (2026-12-10 에는 호스트에 따라 25–110 ms, 아래). 20 ms 청크 200개가 4초가 아니라 13초 걸렸다 — yield 할 때마다 제너레이터가 멈춰 있었다. 초당 50 토큰을 만드는 모델이 토큰마다 yield 하면 초당 15 토큰 아래로 묶인다. **토큰을 묶어서 yield 하자.**
 - **`/runsync` 는 스트리밍하지 않는다.** `return_aggregate_stream` 이면 제너레이터가 끝난 뒤 청크 전체 목록을 한꺼번에 돌려주고, 최종 `/status` 도 같다.
 - env 를 바꾼 직후 작업 하나가 아직 스트리밍이 아닌 예전 워커에 가서 일반 결과로 돌아왔다. 측정 전에 워커가 모두 바뀔 때까지 기다린다.
 
@@ -109,3 +131,25 @@ python3 stream.py <endpoint_id> --chunks 200 --every 0.02 --runs 3 --out results
 | 같은 입력의 `/runsync` | 11.5초 | 13.8초 |
 
 떠 있는 워커가 작업을 0.8초가 아니라 0.1초 만에 가져가서 첫 청크가 약 0.6초 빨라졌다. 나머지는 그대로다. 청크는 여전히 만들어진 뒤 0.3–0.5초 만에 도착했고, **`yield` 한 번에 여전히 약 45–50 ms** 가 들었다. 청크 200개는 4초 대기에 여전히 13.4초가 걸렸다.
+
+### SDK 2.4.1 재실행 (2026-12-10)
+
+같은 실행. 프로브 워커 (`handler.py` 그대로) 를 `runpod==2.4.1` 로 돌렸다. 새 이미지 없이 `python:3.11-slim` 에서 시작할 때 설치했고, REST v2 엔드포인트는 CPU `cpu3c` vCPU 2개, `QUEUE_DELAY` 4초, 유휴 타임아웃 5초, FlashBoot `OFF` 로 읽힘 ([#196](https://github.com/litkhai/runpod-hols/issues/196)). `HANDLER_KIND=stream`, 워커 1개. 결과는 `results/sdk2.4.1_*.json`.
+
+| | 20 청크 × 0.5초 | 200 청크 × 20 ms |
+|---|---|---|
+| 첫 청크, 워커가 떠 있을 때 | 1.05–1.07초 | 0.73–0.83초 |
+| `delayTime`, 웜 | 0.14–0.16초 | 0.14–0.18초 |
+| 청크를 만드는 데 든 핸들러 시간 | 12.1–12.5초 | **25.2–25.7초** |
+| 같은 입력의 `/runsync` | 12.9초 | 27.8초 |
+
+**200 청크가 두 배 걸렸고, 원인은 SDK 가 아니라 호스트였다.** 같은 날 대조 실행, 워커 하나씩 200 × 20 ms (`results/sdk2.4.1_controls_200x0.02.json`):
+
+| SDK | CPU | 핸들러 시간 |
+|---|---|---|
+| 2.4.0 | `cpu3c` | 8.7–9.5초 |
+| 2.4.1 | `cpu5g` | 13.1초 |
+| 2.4.0 | `cpu3c`, 다음 행과 동시에 | 24.0–25.6초 |
+| 2.4.1 | `cpu3c` | 24.1–25.8초 |
+
+`yield` 한 번의 비용은 워커 호스트에 따라 25–110 ms 였다. 2026-11-07 과 11-25 의 45–55 ms 는 그 범위의 한 점이었다.

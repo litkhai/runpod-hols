@@ -74,6 +74,14 @@ The same 50 jobs of 2 s, with the probe built on `runpod==2.4.0` (`docker.io/lit
 - **Changing the template env did not reach an endpoint created over REST.** The create copies the template into the endpoint (`templateId` reads back `null`), so `PATCH /v2/templates/{id}` left the workers unchanged — unlike the GitHub-built template above. Each setting got its own endpoint instead.
 - **REST rejects `idleTimeout` with request-count scaling:** `idleTimeout does not apply to queue-based endpoints scaling on requestCount` (400).
 
+### Re-run on SDK 2.4.1 (2026-12-10)
+
+The same 50 jobs of 2 s, with the probe worker (`handler.py` unchanged) on `runpod==2.4.1`, installed at start on `python:3.11-slim` (no new image), on REST v2 endpoints: CPU `cpu3c` 2 vCPU, `QUEUE_DELAY` 4 s, idle timeout 5 s, FlashBoot `OFF` read back ([#196](https://github.com/litkhai/runpod-hols/issues/196)); `workers.max` 5, one minute after a warm-up job. Results in `results/sdk2.4.1_queue_delay_c1.json`.
+
+- Finished in **60.5 s**; four workers took jobs (17, 15, 11 and 7), five ran at the peak. `delayTime` 19.2–54.2 s: the warm worker had already scaled down, so the burst started cold.
+- **A concurrency-1 worker started its next 2 s job every 2.23 s** (median, 2.19–2.30 s), as on 2.4.0 (2.33 s).
+- The two-worker ceiling of 2026-11-25 did not recur.
+
 ---
 
 ## 한국어
@@ -145,3 +153,11 @@ python3 burst.py <id> --jobs 50 --seconds 2 --label request_count25_c4 --out res
   2026-11-26 다시 확인 ([#147](https://github.com/litkhai/runpod-hols/issues/147)): 새 REST 엔드포인트(SDK 2.4.0 프로브, `cpu5g` vCPU 2개, 큐 지연 4초)에 10초 작업 30개를 보냈더니 `workers.max` 3, 5, 8 에서 실행 워커가 3, 4, 5 개까지 늘었고 107, 77, 68초에 끝났다. 워커 2개 한계는 다시 나타나지 않았다. 2초 작업에서는 워커가 더 필요해지기 전에 큐가 비었을 수 있다.
 - **템플릿 env 를 바꿔도 REST 로 만든 엔드포인트에는 반영되지 않았다.** 생성 시 템플릿을 엔드포인트에 복사하므로 (`templateId` 를 다시 읽으면 `null`), `PATCH /v2/templates/{id}` 는 워커를 바꾸지 않았다. 위의 GitHub 빌드 템플릿과 다르다. 그래서 설정마다 엔드포인트를 따로 만들었다.
 - **REST 는 요청 수 스케일링에 `idleTimeout` 을 주면 거부한다:** `idleTimeout does not apply to queue-based endpoints scaling on requestCount` (400).
+
+### SDK 2.4.1 재실행 (2026-12-10)
+
+같은 2초짜리 작업 50개. 프로브 워커 (`handler.py` 그대로) 를 `runpod==2.4.1` 로 돌렸다. 새 이미지 없이 `python:3.11-slim` 에서 시작할 때 설치했고, REST v2 엔드포인트는 CPU `cpu3c` vCPU 2개, `QUEUE_DELAY` 4초, 유휴 타임아웃 5초, FlashBoot `OFF` 로 읽힘 ([#196](https://github.com/litkhai/runpod-hols/issues/196)). `workers.max` 5, 준비 작업 1분 뒤. 결과는 `results/sdk2.4.1_queue_delay_c1.json`.
+
+- **60.5초**에 끝났다. 워커 네 개가 작업을 받았고 (17, 15, 11, 7개), 최대 다섯 개가 실행 중이었다. `delayTime` 19.2–54.2초: 준비된 워커가 이미 내려가 있어 버스트가 콜드로 시작했다.
+- **동시성 1 워커는 다음 2초 작업을 2.23초마다 시작했다** (중앙값, 2.19–2.30초). 2.4.0 (2.33초) 과 같다.
+- 2026-11-25 의 워커 2개 한계는 다시 나타나지 않았다.

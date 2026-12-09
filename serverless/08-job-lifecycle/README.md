@@ -60,6 +60,15 @@ Every case above, with the probe built on `runpod==2.4.0` on a REST-created CPU 
 - Cancelling a running job still took about 21 s to return; `/runsync` still gave up at 90.5 s with `IN_PROGRESS`; the TTL job was again 404 about 10 s after submission.
 - Short `/runsync` on a starting worker: 6.1 s with a 4.0 s start (5.6 s / 4.1 s on 1.12).
 
+### Re-run on SDK 2.4.1 (2026-12-10)
+
+Every case, with the probe worker (`handler.py` unchanged) on `runpod==2.4.1`, installed at start on `python:3.11-slim` (no new image), on REST v2 endpoints: CPU `cpu3c` 2 vCPU, `QUEUE_DELAY` 4 s, idle timeout 5 s, FlashBoot `OFF` read back ([#196](https://github.com/litkhai/runpod-hols/issues/196)); two workers, `CONCURRENCY=4`. Results in `results/sdk2.4.1_lifecycle.json`. **Each case ended in the same status as on 2.4.0.**
+
+- The failed job's error JSON has the same keys, with `runpod_version` `2.4.1`.
+- Execution timeout of 5 s: `FAILED` with `executionTime` 8.5 s (9.2 s on 2.4.0).
+- Cancelling a running job: `CANCELLED` with `executionTime` 21.5 s (21.4 s); `/runsync` of a long job still gave up at 90.5 s with `IN_PROGRESS`; the TTL job was 404 about 10 s after submission.
+- Short `/runsync` on a starting worker: 31.7 s, of which 29.9 s waiting. Installing the SDK at start lengthens a cold start; a built image would not.
+
 ---
 
 ## 한국어
@@ -117,3 +126,12 @@ python3 lifecycle.py <endpoint_id> --out results/lifecycle.json
 - **실행 시간 제한은 이번에도 늦게 적용됐다:** 5초 제한에 9.2초 뒤 `FAILED` (1.12 에서 12.4초).
 - 실행 중인 작업 취소는 여전히 약 21초 뒤 응답했고, `/runsync` 는 여전히 90.5초에 `IN_PROGRESS` 로 포기했으며, TTL 작업은 이번에도 제출 약 10초 뒤 404 였다.
 - 기동 중인 워커에서 짧은 `/runsync`: 6.1초, 그중 기동 4.0초 (1.12 에서 5.6초 / 4.1초).
+
+### SDK 2.4.1 재실행 (2026-12-10)
+
+모든 경우. 프로브 워커 (`handler.py` 그대로) 를 `runpod==2.4.1` 로 돌렸다. 새 이미지 없이 `python:3.11-slim` 에서 시작할 때 설치했고, REST v2 엔드포인트는 CPU `cpu3c` vCPU 2개, `QUEUE_DELAY` 4초, 유휴 타임아웃 5초, FlashBoot `OFF` 로 읽힘 ([#196](https://github.com/litkhai/runpod-hols/issues/196)). 워커 2개, `CONCURRENCY=4`. 결과는 `results/sdk2.4.1_lifecycle.json`. **모든 경우가 2.4.0 과 같은 상태로 끝났다.**
+
+- 실패한 작업의 오류 JSON 키가 같고, `runpod_version` 은 `2.4.1`.
+- 5초 실행 시간 제한: `executionTime` 8.5초에 `FAILED` (2.4.0 에서 9.2초).
+- 실행 중인 작업 취소: `executionTime` 21.5초에 `CANCELLED` (21.4초). 긴 작업의 `/runsync` 는 여전히 90.5초에 `IN_PROGRESS` 로 포기했고, TTL 작업은 제출 약 10초 뒤 404.
+- 기동 중인 워커에서 짧은 `/runsync`: 31.7초, 그중 대기 29.9초. 시작할 때 SDK 를 설치해서 콜드 스타트가 길어졌다. 빌드한 이미지라면 그렇지 않다.
