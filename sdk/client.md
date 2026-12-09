@@ -197,7 +197,7 @@ The rest of this page was read at 1.11.0 and 1.12.0. On 2026-11-27 each claim in
 
 ### From 2.4.0 to 2.4.1
 
-2.4.1 reached PyPI on 2026-12-01. Read from the 2.4.1 wheel on 2026-12-07 and compared with 2.4.0 ([#172](https://github.com/litkhai/runpod-hols/issues/172)); source only, nothing run. `api/`, the User-Agent code and the host settings did not change.
+2.4.1 reached PyPI on 2026-12-01. Read from the 2.4.1 wheel on 2026-12-07 and compared with 2.4.0 ([#172](https://github.com/litkhai/runpod-hols/issues/172)); source only then, run on 2026-12-10 (below). `api/`, the User-Agent code and the host settings did not change.
 
 | | 2.4.1 |
 |---|---|
@@ -207,6 +207,19 @@ The rest of this page was read at 1.11.0 and 1.12.0. On 2026-11-27 each claim in
 | `job.output(timeout>0)` | Counts elapsed time, with each status request capped at 10 s. The async `output()` with the default `0` now returns what is there, as the sync one does, instead of raising |
 | Retries | The client's retry adapter (5 tries, back-off 1, on 408 and 429) is now mounted on `https://` as well; in 2.4.0 it was on `http://` only, so production calls never retried |
 | CLI SSH | `rp ssh` pins Pod host keys in `~/.runpod/known_hosts` and rejects a changed key, instead of accepting any |
+
+**Run on 2026-12-10** ([#196](https://github.com/litkhai/runpod-hols/issues/196)): the same calls from the 2.4.0 and the 2.4.1 client, against CPU endpoints running the lab 06 probe worker on 2.4.1. Results in `sdk/results/client_2.4.0_vs_2.4.1.json`.
+
+| Call | 2.4.0 | 2.4.1 |
+|---|---|---|
+| Retries on `https://` | none (`max_retries` 0) | 5, as on `http://` |
+| `job.stream()` on a job cancelled 6 s after submit | still polling after 75 s | returned at once, no chunks |
+| `job.output(timeout=4)` on a 20 s job | `TimeoutError` after 5.6 s | `TimeoutError` after 4.5 s |
+| `run_sync(…, timeout=5)` on a 20 s job | `requests` `ReadTimeout` after 5.0 s | the same, not `TimeoutError` |
+| `{"input": {…}}` passed in | sent as is | sent as is |
+
+- **`run_sync` still raises `requests.exceptions.ReadTimeout`** when the job outlasts the timeout: the POST to `/runsync` waits for the result, so the HTTP read times out before the polling budget does. Catch both.
+- Not exercised: `{"input": {}}` with an empty dict (the probe cannot tell it from `{}`), and `AsyncioEndpoint`. The cancelled job had produced no chunk yet when it was cancelled.
 
 ### REST v1 to v2
 
@@ -505,7 +518,7 @@ SDK 는 `api.runpod.io` 의 `/v2` 경로, 즉 REST v2 를 씁니다 ([스펙](ht
 
 ### 2.4.0 에서 2.4.1 로
 
-2.4.1 은 2026-12-01 에 PyPI 에 올라왔습니다. 2026-12-07 에 2.4.1 휠을 읽고 2.4.0 과 비교했습니다 ([#172](https://github.com/litkhai/runpod-hols/issues/172)). 소스만 읽었고 실행하지 않았습니다. `api/`, User-Agent 코드, 호스트 설정은 바뀌지 않았습니다.
+2.4.1 은 2026-12-01 에 PyPI 에 올라왔습니다. 2026-12-07 에 2.4.1 휠을 읽고 2.4.0 과 비교했습니다 ([#172](https://github.com/litkhai/runpod-hols/issues/172)). 그때는 소스만 읽었고, 2026-12-10 에 실행했습니다 (아래). `api/`, User-Agent 코드, 호스트 설정은 바뀌지 않았습니다.
 
 | | 2.4.1 |
 |---|---|
@@ -515,6 +528,19 @@ SDK 는 `api.runpod.io` 의 `/v2` 경로, 즉 REST v2 를 씁니다 ([스펙](ht
 | `job.output(timeout>0)` | 경과 시간을 세며, 상태 요청 하나는 최대 10초. 비동기 `output()` 은 기본값 `0` 에서 예외 대신 동기판처럼 지금 있는 결과를 돌려줍니다 |
 | 재시도 | 클라이언트의 재시도 어댑터 (5회, back-off 1, 408·429) 가 이제 `https://` 에도 붙습니다. 2.4.0 에서는 `http://` 에만 있어 실제 호출은 재시도하지 않았습니다 |
 | CLI SSH | `rp ssh` 가 Pod 호스트 키를 `~/.runpod/known_hosts` 에 고정하고, 바뀐 키는 거부합니다. 전에는 아무 키나 받았습니다 |
+
+**2026-12-10 실행** ([#196](https://github.com/litkhai/runpod-hols/issues/196)): 2.4.0 과 2.4.1 클라이언트로 같은 호출을 했습니다. 엔드포인트는 실습 06 프로브 워커를 2.4.1 로 돌리는 CPU 엔드포인트입니다. 결과는 `sdk/results/client_2.4.0_vs_2.4.1.json`.
+
+| 호출 | 2.4.0 | 2.4.1 |
+|---|---|---|
+| `https://` 재시도 | 없음 (`max_retries` 0) | 5회, `http://` 와 같음 |
+| 제출 6초 뒤 취소한 작업에 `job.stream()` | 75초 뒤에도 계속 폴링 | 바로 끝남, 청크 없음 |
+| 20초 작업에 `job.output(timeout=4)` | 5.6초 뒤 `TimeoutError` | 4.5초 뒤 `TimeoutError` |
+| 20초 작업에 `run_sync(…, timeout=5)` | 5.0초 뒤 `requests` `ReadTimeout` | 같음, `TimeoutError` 아님 |
+| `{"input": {…}}` 를 넘김 | 그대로 보냄 | 그대로 보냄 |
+
+- **`run_sync` 는 작업이 제한 시간을 넘기면 여전히 `requests.exceptions.ReadTimeout` 을 냅니다.** `/runsync` POST 가 결과를 기다리므로 폴링 예산보다 HTTP 읽기 제한이 먼저 끝납니다. 둘 다 잡으세요.
+- 확인하지 못한 것: 빈 dict 의 `{"input": {}}` (프로브가 `{}` 와 구별하지 못함), `AsyncioEndpoint`. 취소한 작업은 취소될 때까지 청크를 하나도 만들지 않았습니다.
 
 ### REST v1 에서 v2 로
 

@@ -1,0 +1,275 @@
+{
+ "runsync_short": {
+  "wall_s": 31.7,
+  "resp": {
+   "delayTime": 29895,
+   "executionTime": 1173,
+   "id": "sync-92ed5ece-a257-49ca-a30a-119beb85e336-e2",
+   "output": {
+    "concurrency": 4,
+    "running_at_start": 1,
+    "slept_s": 1.001,
+    "started_at": 1796854651.414,
+    "tag": null,
+    "worker_id": "esjrdk32hktlb1",
+    "worker_uptime_s": 1.42
+   },
+   "status": "COMPLETED",
+   "workerId": "esjrdk32hktlb1"
+  }
+ },
+ "error_output": [
+  {
+   "t": 33.09,
+   "status": "FAILED",
+   "resp": {
+    "delayTime": 58,
+    "error": "reported in the output, not raised",
+    "executionTime": 170,
+    "id": "3207fd58-64f8-4bf1-8336-59dc931b9cd0-e2",
+    "status": "FAILED",
+    "workerId": "esjrdk32hktlb1"
+   }
+  }
+ ],
+ "fail": [
+  {
+   "t": 33.81,
+   "status": "FAILED",
+   "resp": {
+    "delayTime": 59,
+    "error": "{\"error_type\": \"<class 'RuntimeError'>\", \"error_message\": \"asked to fail\", \"error_traceback\": \"Traceback (most recent call last):\\n  File \\\"/usr/local/lib/python3.11/site-packages/runpod/serverless/modules/rp_job.py\\\", line 285, in run_job\\n    await handler_return\\n  File \\\"/app/handler.py\\\", line 38, in plain\\n    raise RuntimeError(\\\"asked to fail\\\")\\nRuntimeError: asked to fail\\n\", \"hostname\": \"esjrdk32hktlb1-64411eec\", \"worker_id\": \"esjrdk32hktlb1\", \"runpod_version\": \"2.4.1\"}",
+    "executionTime": 183,
+    "id": "1c8fea7b-d2a9-486e-a42e-c982792abe99-e2",
+    "status": "FAILED",
+    "workerId": "esjrdk32hktlb1"
+   }
+  }
+ ],
+ "retry": {
+  "first": {
+   "t": 34.54,
+   "status": "FAILED",
+   "resp": {
+    "delayTime": 59,
+    "error": "{\"error_type\": \"<class 'RuntimeError'>\", \"error_message\": \"asked to fail\", \"error_traceback\": \"Traceback (most recent call last):\\n  File \\\"/usr/local/lib/python3.11/site-packages/runpod/serverless/modules/rp_job.py\\\", line 285, in run_job\\n    await handler_return\\n  File \\\"/app/handler.py\\\", line 38, in plain\\n    raise RuntimeError(\\\"asked to fail\\\")\\nRuntimeError: asked to fail\\n\", \"hostname\": \"esjrdk32hktlb1-64411eec\", \"worker_id\": \"esjrdk32hktlb1\", \"runpod_version\": \"2.4.1\"}",
+    "executionTime": 172,
+    "id": "0e71b644-a4e1-43d1-a631-545e1ee812b0-e1",
+    "status": "FAILED",
+    "workerId": "esjrdk32hktlb1"
+   }
+  },
+  "retry": {
+   "id": "0e71b644-a4e1-43d1-a631-545e1ee812b0-e1",
+   "status": "IN_QUEUE"
+  },
+  "after": [
+   {
+    "t": 35.29,
+    "status": "FAILED",
+    "resp": {
+     "delayTime": 789,
+     "error": "{\"error_type\": \"<class 'RuntimeError'>\", \"error_message\": \"asked to fail\", \"error_traceback\": \"Traceback (most recent call last):\\n  File \\\"/usr/local/lib/python3.11/site-packages/runpod/serverless/modules/rp_job.py\\\", line 285, in run_job\\n    await handler_return\\n  File \\\"/app/handler.py\\\", line 38, in plain\\n    raise RuntimeError(\\\"asked to fail\\\")\\nRuntimeError: asked to fail\\n\", \"hostname\": \"esjrdk32hktlb1-64411eec\", \"worker_id\": \"esjrdk32hktlb1\", \"runpod_version\": \"2.4.1\"}",
+     "executionTime": 163,
+     "id": "0e71b644-a4e1-43d1-a631-545e1ee812b0-e1",
+     "retries": 1,
+     "status": "FAILED",
+     "workerId": "esjrdk32hktlb1"
+    }
+   }
+  ]
+ },
+ "cancel_running": {
+  "before": [
+   {
+    "t": 36.0,
+    "status": "IN_PROGRESS",
+    "resp": {
+     "delayTime": 57,
+     "id": "93001821-4667-471a-b397-34e1bd696893-e1",
+     "status": "IN_PROGRESS",
+     "workerId": "esjrdk32hktlb1"
+    }
+   }
+  ],
+  "cancel": {
+   "delayTime": 57,
+   "executionTime": 21482,
+   "id": "93001821-4667-471a-b397-34e1bd696893-e1",
+   "status": "CANCELLED",
+   "workerId": "esjrdk32hktlb1"
+  },
+  "after": [
+   {
+    "t": 57.67,
+    "status": "CANCELLED",
+    "resp": {
+     "delayTime": 57,
+     "executionTime": 21482,
+     "id": "93001821-4667-471a-b397-34e1bd696893-e1",
+     "status": "CANCELLED",
+     "workerId": "esjrdk32hktlb1"
+    }
+   }
+  ],
+  "later": {
+   "delayTime": 57,
+   "executionTime": 21482,
+   "id": "93001821-4667-471a-b397-34e1bd696893-e1",
+   "status": "CANCELLED",
+   "workerId": "esjrdk32hktlb1"
+  }
+ },
+ "execution_timeout": [
+  {
+   "t": 58.71,
+   "status": "IN_PROGRESS",
+   "resp": {
+    "delayTime": 57,
+    "id": "eb8c8f6e-7b23-45c9-a147-6bc86b43a4d6-e2",
+    "status": "IN_PROGRESS",
+    "workerId": "esjrdk32hktlb1"
+   }
+  },
+  {
+   "t": 68.02,
+   "status": "FAILED",
+   "resp": {
+    "delayTime": 57,
+    "error": "executionTimeout exceeded",
+    "executionTime": 8500,
+    "id": "eb8c8f6e-7b23-45c9-a147-6bc86b43a4d6-e2",
+    "status": "FAILED",
+    "workerId": "esjrdk32hktlb1"
+   }
+  }
+ ],
+ "cancel_queued_and_purge": {
+  "queued_before": {
+   "89d2aa8f-f4b5-485e-87cc-10db21532120-e2": "IN_QUEUE",
+   "0b3c613c-8323-4f26-b0e7-e5ba24446106-e1": "IN_QUEUE",
+   "bbf1cc28-819f-440c-967b-71a4953f7872-e2": "IN_QUEUE",
+   "f70c4429-f2ee-4f44-8266-ec0c80694f48-e1": "IN_QUEUE"
+  },
+  "cancel_first": {
+   "id": "89d2aa8f-f4b5-485e-87cc-10db21532120-e2",
+   "status": "CANCELLED"
+  },
+  "purge": {
+   "removed": 14,
+   "status": "completed"
+  },
+  "after": {
+   "89d2aa8f-f4b5-485e-87cc-10db21532120-e2": "CANCELLED",
+   "0b3c613c-8323-4f26-b0e7-e5ba24446106-e1": null,
+   "bbf1cc28-819f-440c-967b-71a4953f7872-e2": null,
+   "f70c4429-f2ee-4f44-8266-ec0c80694f48-e1": null
+  },
+  "health_after_purge": {
+   "jobs": {
+    "completed": 2,
+    "failed": 5,
+    "inProgress": 1,
+    "inQueue": 0,
+    "retried": 1
+   },
+   "workers": {
+    "idle": 1,
+    "initializing": 0,
+    "ready": 1,
+    "running": 1,
+    "throttled": 0,
+    "unhealthy": 0
+   }
+  },
+  "fill_final": {
+   "b5719d2c-cff3-4a48-a54c-587b3f304251-e2": "COMPLETED",
+   "cd492a13-7636-4ae1-b673-6d14a8733336-e2": null,
+   "27228aa0-8278-45f6-aaf1-5e03724b28d4-e1": null,
+   "4575a43a-3716-467c-b374-1fa5bc8ab228-e2": null,
+   "71e27ba2-a043-4b59-8880-2b1a8b3b37b7-e1": null,
+   "e73dbb00-2dfa-4869-8894-897ae26692ed-e2": null,
+   "1f59c797-2efd-4827-a117-a5a607382f32-e2": null,
+   "c34fd51f-6853-427b-b562-637322e32f6f-e2": null,
+   "ad9f40ee-decf-4ce0-bab9-9e95d645f25c-e1": null,
+   "f5fbbeb2-46a3-4d07-90e8-91ce1b123bdd-e1": null,
+   "3dd7a989-5e37-48b8-83af-b4c37697f332-e1": null,
+   "b786214d-8ebe-49d6-826f-71a871dfdfd9-e1": null
+  }
+ },
+ "ttl": {
+  "ttl_job": [
+   {
+    "t": 169.14,
+    "status": "IN_QUEUE",
+    "resp": {
+     "id": "dbb0399d-0cff-4c9a-aaba-2218b48da1d5-e1",
+     "status": "IN_QUEUE"
+    }
+   },
+   {
+    "t": 178.95,
+    "status": null,
+    "resp": {
+     "http_error": 404,
+     "body": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"job not found\"}"
+    }
+   }
+  ],
+  "fill_final": [
+   "COMPLETED",
+   "COMPLETED",
+   "COMPLETED",
+   "COMPLETED",
+   "COMPLETED",
+   "COMPLETED",
+   "COMPLETED",
+   "COMPLETED",
+   "COMPLETED",
+   "COMPLETED",
+   "COMPLETED",
+   "COMPLETED"
+  ]
+ },
+ "runsync_long": {
+  "wall_s": 90.5,
+  "resp": {
+   "delayTime": 148,
+   "id": "sync-5d37afd7-183c-4444-a539-aabd40742508-e2",
+   "status": "IN_PROGRESS",
+   "workerId": "esjrdk32hktlb1"
+  },
+  "after": [
+   {
+    "t": 337.44,
+    "status": "IN_PROGRESS",
+    "resp": {
+     "delayTime": 148,
+     "id": "sync-5d37afd7-183c-4444-a539-aabd40742508-e2",
+     "status": "IN_PROGRESS",
+     "workerId": "esjrdk32hktlb1"
+    }
+   },
+   {
+    "t": 348.31,
+    "status": "COMPLETED",
+    "resp": {
+     "delayTime": 148,
+     "executionTime": 100062,
+     "id": "sync-5d37afd7-183c-4444-a539-aabd40742508-e2",
+     "output": {
+      "concurrency": 4,
+      "running_at_start": 1,
+      "slept_s": 100.004,
+      "started_at": 1796854867.937,
+      "tag": null,
+      "worker_id": "esjrdk32hktlb1",
+      "worker_uptime_s": 231
+     },
+     "status": "COMPLETED",
+     "workerId": "esjrdk32hktlb1"
+    }
+   }
+  ]
+ }
+}

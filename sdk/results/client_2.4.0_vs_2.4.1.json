@@ -1,0 +1,140 @@
+{
+ "2.4.0": {
+  "version": "2.4.0",
+  "retry_adapter": {
+   "ok": true,
+   "s": 0.0,
+   "value": {
+    "http://": "HTTPAdapter:5",
+    "https://": "HTTPAdapter:0"
+   }
+  },
+  "warm": {
+   "ok": true,
+   "s": 0.88,
+   "value": {
+    "concurrency": 4,
+    "running_at_start": 1,
+    "slept_s": 0.1,
+    "started_at": 1796854972.365,
+    "tag": "warm",
+    "worker_id": "esjrdk32hktlb1",
+    "worker_uptime_s": 235.53
+   }
+  },
+  "wrap_input_key": {
+   "ok": true,
+   "s": 0.75,
+   "value": {
+    "concurrency": 4,
+    "running_at_start": 1,
+    "slept_s": 0.1,
+    "started_at": 1796854973.128,
+    "tag": "wrapped-by-me",
+    "worker_id": "esjrdk32hktlb1",
+    "worker_uptime_s": 236.29
+   }
+  },
+  "wrap_plain": {
+   "ok": true,
+   "s": 0.79,
+   "value": {
+    "concurrency": 4,
+    "running_at_start": 1,
+    "slept_s": 0.1,
+    "started_at": 1796854973.888,
+    "tag": "plain",
+    "worker_id": "esjrdk32hktlb1",
+    "worker_uptime_s": 237.05
+   }
+  },
+  "run_sync_timeout_5_on_20s": {
+   "ok": false,
+   "s": 5.0,
+   "error": "ReadTimeout: HTTPSConnectionPool(host='api.runpod.ai', port=443): Read timed out. (read timeout=5)"
+  },
+  "output_timeout_4_on_20s": {
+   "ok": false,
+   "s": 5.58,
+   "error": "TimeoutError: Job timed out."
+  },
+  "stream_on_cancelled": {
+   "ok": true,
+   "s": 11.93,
+   "value": {
+    "stream_returned": false,
+    "chunks": 0,
+    "status_after": "CANCELLED"
+   }
+  }
+ },
+ "2.4.1": {
+  "version": "2.4.1",
+  "retry_adapter": {
+   "ok": true,
+   "s": 0.0,
+   "value": {
+    "http://": "HTTPAdapter:5",
+    "https://": "HTTPAdapter:5"
+   }
+  },
+  "warm": {
+   "ok": true,
+   "s": 30.05,
+   "value": {
+    "concurrency": 4,
+    "running_at_start": 1,
+    "slept_s": 0.1,
+    "started_at": 1796855052.613,
+    "tag": "warm",
+    "worker_id": "jnbmj9zju4ci45",
+    "worker_uptime_s": 0.86
+   }
+  },
+  "wrap_input_key": {
+   "ok": true,
+   "s": 0.91,
+   "value": {
+    "concurrency": 4,
+    "running_at_start": 1,
+    "slept_s": 0.1,
+    "started_at": 1796855053.635,
+    "tag": "wrapped-by-me",
+    "worker_id": "jnbmj9zju4ci45",
+    "worker_uptime_s": 1.89
+   }
+  },
+  "wrap_plain": {
+   "ok": true,
+   "s": 0.83,
+   "value": {
+    "concurrency": 4,
+    "running_at_start": 1,
+    "slept_s": 0.1,
+    "started_at": 1796855054.43,
+    "tag": "plain",
+    "worker_id": "jnbmj9zju4ci45",
+    "worker_uptime_s": 2.68
+   }
+  },
+  "run_sync_timeout_5_on_20s": {
+   "ok": false,
+   "s": 5.01,
+   "error": "ReadTimeout: HTTPSConnectionPool(host='api.runpod.ai', port=443): Read timed out. (read timeout=5)"
+  },
+  "output_timeout_4_on_20s": {
+   "ok": false,
+   "s": 4.48,
+   "error": "TimeoutError: Job timed out."
+  },
+  "stream_on_cancelled": {
+   "ok": true,
+   "s": 11.92,
+   "value": {
+    "stream_returned": true,
+    "chunks": 0,
+    "status_after": "CANCELLED"
+   }
+  }
+ }
+}

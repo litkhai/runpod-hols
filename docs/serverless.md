@@ -285,7 +285,7 @@ A generator handler with `return_aggregate_stream: True`, read through `/stream/
 | `/runsync` | All at once, 12.2 s | All at once, 14.9 s |
 
 - `/stream` is a long poll: each call returns as soon as new chunks exist.
-- **Each `yield` held the generator for about 45–55 ms.** A model yielding single tokens at 50 per second would be slowed to under 15 — yield groups of tokens. Unchanged on SDK 2.4.0.
+- **Each `yield` held the generator for about 45–55 ms** on 2026-11-07 and 11-25, and **25–110 ms depending on the host** across five CPU workers on 2026-12-10, the same on SDK 2.4.0 and 2.4.1 ([#196](https://github.com/litkhai/runpod-hols/issues/196)). A model yielding single tokens at 50 per second would be slowed to 15 or fewer at 45 ms — yield groups of tokens.
 - `/runsync` and the final `/status` return the whole list only at the end; only `/stream` streams.
 
 ### Lab 08 — how jobs end
@@ -632,7 +632,7 @@ REST v2 는 콘솔 **Metrics** 탭의 시계열과 엔드포인트별 워커·�
 | `/runsync` | 12.2초 뒤 한꺼번에 | 14.9초 뒤 한꺼번에 |
 
 - `/stream` 은 롱 폴링입니다. 호출마다 새 청크가 생기는 즉시 돌아옵니다.
-- **`yield` 한 번마다 제너레이터가 약 45–55 ms 멈췄습니다.** 초당 50 토큰을 하나씩 yield 하는 모델은 초당 15 토큰 아래로 느려집니다 — 토큰을 묶어서 yield 하세요. SDK 2.4.0 에서도 같았습니다.
+- **`yield` 한 번마다 제너레이터가 멈췄습니다.** 2026-11-07 과 11-25 에는 약 45–55 ms, 2026-12-10 에 CPU 워커 다섯 개에서는 **호스트에 따라 25–110 ms** 였고, SDK 2.4.0 과 2.4.1 이 같았습니다 ([#196](https://github.com/litkhai/runpod-hols/issues/196)). 초당 50 토큰을 하나씩 yield 하는 모델은 45 ms 에서도 초당 15 토큰 이하로 느려집니다 — 토큰을 묶어서 yield 하세요.
 - `/runsync` 와 최종 `/status` 는 끝난 뒤 전체 목록을 한꺼번에 돌려줍니다. 스트리밍은 `/stream` 뿐입니다.
 
 ### 실습 08 — 작업이 끝나는 방식
@@ -979,7 +979,7 @@ REST v2 返回控制台 **Metrics** 标签页背后的时间序列，以及每�
 | `/runsync` | 12.2 秒后一次性返回 | 14.9 秒后一次性返回 |
 
 - `/stream` 是长轮询：每次调用在有新块时立即返回。
-- **每次 `yield` 让生成器停顿约 45–55 ms。** 每秒 50 个 token、逐个 yield 的模型会被拖慢到每秒不足 15 个——请成组 yield。SDK 2.4.0 上也一样。
+- **每次 `yield` 都会让生成器停顿。** 2026-11-07 和 11-25 约 45–55 ms；2026-12-10 在五个 CPU worker 上**随主机不同为 25–110 ms**，SDK 2.4.0 与 2.4.1 相同（[#196](https://github.com/litkhai/runpod-hols/issues/196)）。每秒 50 个 token、逐个 yield 的模型即使在 45 ms 时也会被拖慢到每秒 15 个以下——请成组 yield。
 - `/runsync` 和最终的 `/status` 只在结束后一次性返回全部列表；只有 `/stream` 是流式的。
 
 ### 实验 08 — 任务如何结束
@@ -1326,7 +1326,7 @@ REST v2 は、コンソールの **Metrics** タブの時系列と、endpoint �
 | `/runsync` | 12.2 秒後にまとめて | 14.9 秒後にまとめて |
 
 - `/stream` はロングポーリングです。呼び出しごとに新しいチャンクができ次第返ります。
-- **`yield` のたびにジェネレーターが約 45〜55 ms 止まりました。** 毎秒 50 トークンを 1 つずつ yield するモデルは毎秒 15 トークン未満に落ちます——トークンはまとめて yield してください。SDK 2.4.0 でも同じでした。
+- **`yield` のたびにジェネレーターが止まりました。** 2026-11-07 と 11-25 は約 45〜55 ms、2026-12-10 に CPU worker 5 台では**ホストによって 25〜110 ms** で、SDK 2.4.0 と 2.4.1 で同じでした（[#196](https://github.com/litkhai/runpod-hols/issues/196)）。毎秒 50 トークンを 1 つずつ yield するモデルは 45 ms でも毎秒 15 トークン以下に落ちます—トークンをまとめて yield してください。
 - `/runsync` と最終の `/status` は終了後に全リストをまとめて返します。ストリーミングするのは `/stream` だけです。
 
 ### ラボ 08 — ジョブの終わり方

@@ -1,0 +1,732 @@
+{
+ "input": {
+  "mode": "stream",
+  "chunks": 20,
+  "every": 0.5
+ },
+ "runs": [
+  {
+   "id": "0e2a1c9b-bbf1-40ea-b11a-06f70a46c925-e1",
+   "polls": [
+    {
+     "t": 11.518,
+     "status": "IN_QUEUE",
+     "n": 0
+    },
+    {
+     "t": 21.837,
+     "status": "IN_QUEUE",
+     "n": 0
+    },
+    {
+     "t": 26.186,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 26.783,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 27.377,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 27.991,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 28.62,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 29.205,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 29.807,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 30.42,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 31.095,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 31.724,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 32.366,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 32.983,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 33.598,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 34.208,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 34.861,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 35.419,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 36.027,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 36.64,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 37.255,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 37.861,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 38.182,
+     "status": "COMPLETED",
+     "n": 0
+    }
+   ],
+   "chunks": [
+    {
+     "arrived": 26.186,
+     "i": 0,
+     "t": 0.501,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 26.783,
+     "i": 1,
+     "t": 1.108,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 27.377,
+     "i": 2,
+     "t": 1.711,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 27.991,
+     "i": 3,
+     "t": 2.306,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 28.62,
+     "i": 4,
+     "t": 2.919,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 29.205,
+     "i": 5,
+     "t": 3.521,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 29.807,
+     "i": 6,
+     "t": 4.129,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 30.42,
+     "i": 7,
+     "t": 4.736,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 31.095,
+     "i": 8,
+     "t": 5.349,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 31.724,
+     "i": 9,
+     "t": 6.048,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 32.366,
+     "i": 10,
+     "t": 6.667,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 32.983,
+     "i": 11,
+     "t": 7.299,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 33.598,
+     "i": 12,
+     "t": 7.904,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 34.208,
+     "i": 13,
+     "t": 8.526,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 34.861,
+     "i": 14,
+     "t": 9.131,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 35.419,
+     "i": 15,
+     "t": 9.74,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 36.027,
+     "i": 16,
+     "t": 10.345,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 36.64,
+     "i": 17,
+     "t": 10.957,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 37.255,
+     "i": 18,
+     "t": 11.571,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 37.861,
+     "i": 19,
+     "t": 12.177,
+     "worker_id": "2fotrm67fbz505"
+    }
+   ],
+   "final_status": "COMPLETED",
+   "delayTime_ms": 24470,
+   "executionTime_ms": 12376,
+   "final_output_len": 20
+  },
+  {
+   "id": "d47bb3e0-3337-4f87-a8d1-46e429c8a61d-e2",
+   "polls": [
+    {
+     "t": 1.072,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 1.669,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 2.29,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 2.905,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 3.542,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 4.11,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 4.715,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 5.32,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 5.923,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 6.535,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 7.136,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 7.737,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 8.353,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 8.992,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 9.597,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 10.208,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 10.813,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 11.426,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 12.027,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 12.631,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 12.943,
+     "status": "COMPLETED",
+     "n": 0
+    }
+   ],
+   "chunks": [
+    {
+     "arrived": 1.072,
+     "i": 0,
+     "t": 0.501,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 1.669,
+     "i": 1,
+     "t": 1.101,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 2.29,
+     "i": 2,
+     "t": 1.717,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 2.905,
+     "i": 3,
+     "t": 2.33,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 3.542,
+     "i": 4,
+     "t": 2.935,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 4.11,
+     "i": 5,
+     "t": 3.537,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 4.715,
+     "i": 6,
+     "t": 4.144,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 5.32,
+     "i": 7,
+     "t": 4.748,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 5.923,
+     "i": 8,
+     "t": 5.359,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 6.535,
+     "i": 9,
+     "t": 5.964,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 7.136,
+     "i": 10,
+     "t": 6.565,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 7.737,
+     "i": 11,
+     "t": 7.166,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 8.353,
+     "i": 12,
+     "t": 7.769,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 8.992,
+     "i": 13,
+     "t": 8.371,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 9.597,
+     "i": 14,
+     "t": 9.023,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 10.208,
+     "i": 15,
+     "t": 9.636,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 10.813,
+     "i": 16,
+     "t": 10.241,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 11.426,
+     "i": 17,
+     "t": 10.853,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 12.027,
+     "i": 18,
+     "t": 11.455,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 12.631,
+     "i": 19,
+     "t": 12.057,
+     "worker_id": "2fotrm67fbz505"
+    }
+   ],
+   "final_status": "COMPLETED",
+   "delayTime_ms": 162,
+   "executionTime_ms": 12214,
+   "final_output_len": 20
+  },
+  {
+   "id": "785cb22e-87e4-408d-adf7-44d0088a865b-e2",
+   "polls": [
+    {
+     "t": 1.045,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 1.649,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 2.258,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 2.862,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 3.464,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 4.08,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 4.691,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 5.303,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 5.911,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 6.518,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 7.124,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 7.744,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 8.348,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 9.072,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 9.845,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 10.62,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 11.278,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 11.838,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 12.44,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 13.046,
+     "status": "IN_PROGRESS",
+     "n": 1
+    },
+    {
+     "t": 13.371,
+     "status": "COMPLETED",
+     "n": 0
+    }
+   ],
+   "chunks": [
+    {
+     "arrived": 1.045,
+     "i": 0,
+     "t": 0.501,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 1.649,
+     "i": 1,
+     "t": 1.106,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 2.258,
+     "i": 2,
+     "t": 1.712,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 2.862,
+     "i": 3,
+     "t": 2.319,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 3.464,
+     "i": 4,
+     "t": 2.931,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 4.08,
+     "i": 5,
+     "t": 3.535,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 4.691,
+     "i": 6,
+     "t": 4.149,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 5.303,
+     "i": 7,
+     "t": 4.764,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 5.911,
+     "i": 8,
+     "t": 5.368,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 6.518,
+     "i": 9,
+     "t": 5.982,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 7.124,
+     "i": 10,
+     "t": 6.584,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 7.744,
+     "i": 11,
+     "t": 7.196,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 8.348,
+     "i": 12,
+     "t": 7.805,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 9.072,
+     "i": 13,
+     "t": 8.422,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 9.845,
+     "i": 14,
+     "t": 9.158,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 10.62,
+     "i": 15,
+     "t": 9.965,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 11.278,
+     "i": 16,
+     "t": 10.693,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 11.838,
+     "i": 17,
+     "t": 11.295,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 12.44,
+     "i": 18,
+     "t": 11.898,
+     "worker_id": "2fotrm67fbz505"
+    },
+    {
+     "arrived": 13.046,
+     "i": 19,
+     "t": 12.502,
+     "worker_id": "2fotrm67fbz505"
+    }
+   ],
+   "final_status": "COMPLETED",
+   "delayTime_ms": 140,
+   "executionTime_ms": 12673,
+   "final_output_len": 20
+  }
+ ],
+ "runsync": {
+  "wall_s": 12.94,
+  "status": "COMPLETED",
+  "output_len": 20
+ }
+}
